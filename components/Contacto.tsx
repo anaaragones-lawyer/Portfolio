@@ -9,6 +9,7 @@ import CopiarEmail from "./CopiarEmail";
 import CurriculumVitae from "./CurriculumVitae";
 import Rich, { esPendiente } from "./Rich";
 import { reveal } from "@/lib/util";
+import { gmailUrl } from "@/lib/gmail";
 import linkedinLogo from "@/public/logos/linkedin.png";
 import gmailLogo from "@/public/logos/gmail.png";
 
@@ -20,7 +21,8 @@ import gmailLogo from "@/public/logos/gmail.png";
 export default function Contacto({ numeral }: { numeral: string }) {
   const { contacto: c, cv, ui } = useSite();
   const emailListo = !esPendiente(c.email);
-  const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(c.email)}&su=${encodeURIComponent(ui.correoAsuntoContacto)}`;
+  /* Mismo mensaje redactado que el correo del pie (asunto y cuerpo), para que escribir sea rápido desde cualquier botón */
+  const gmail = gmailUrl(c.email, ui.correoAsunto, ui.correoCuerpo);
 
   const filas: { clave: string; rotulo: string; valor: React.ReactNode }[] = [
     {
@@ -93,7 +95,7 @@ export default function Contacto({ numeral }: { numeral: string }) {
                   <Image src={gmailLogo} alt="" width={24} height={24} />
                   <span>Gmail</span>
                   <span aria-hidden="true" />
-                  <span className="sr-only">{ui.nuevaPestana}</span>
+                  <span className="sr-only">{ui.nuevaPestanaCorreo}</span>
                 </a>
               ) : (
                 <span role="link" aria-disabled="true" className="btn btn-ghost btn-app">

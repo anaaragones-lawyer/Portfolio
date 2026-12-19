@@ -5,11 +5,12 @@ import { useSite } from "./LanguageProvider";
 import TypeOn, { TypeBlock } from "./TypeOn";
 import Section from "./Section";
 import Rich from "./Rich";
+import CertificadoPreview from "./CertificadoPreview";
 import { reveal } from "@/lib/util";
 
 /* Título II. Cada estudio es una placa con el período a la izquierda y el título a la derecha, junto al escudo de la
-   institución (decorativo: el nombre ya está escrito, por eso alt vacío). Debajo, los bloques de materias,
-   certificaciones, idiomas y distinciones. Los escudos se estampan al entrar (g-stamp). */
+   institución (decorativo: el nombre ya está escrito, por eso alt vacío). Debajo, las certificaciones
+   (cada una con su botón «Ver certificado», que abre una vista previa) y los idiomas. Los escudos se estampan al entrar (g-stamp). */
 export default function Formacion({ numeral, tono }: { numeral: string; tono: "ivory" | "parchment" }) {
   const { formacion: f, ui } = useSite();
   return (
@@ -62,21 +63,33 @@ export default function Formacion({ numeral, tono }: { numeral: string; tono: "i
         ))}
       </div>
 
-      <div className="mt-16 grid gap-x-12 gap-y-12 sm:grid-cols-2">
-        {f.bloques.map((b, i) => (
-          <div key={i} {...reveal(i % 2)}>
-            <h3 className="eyebrow border-b border-navy/25 pb-3">{b.titulo}</h3>
-            <ul className="diamond-list mt-4 space-y-2 text-ink">
-              {b.items.map((it, k) => (
-                <li key={k}>
-                  <span className="uline">
-                    <Rich texto={it} />
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+      <div className="mt-16 grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+        <div {...reveal()}>
+          <h3 className="eyebrow border-b border-navy/25 pb-3">{f.certificaciones.titulo}</h3>
+          <ul className="divide-y divide-navy/15">
+            {f.certificaciones.items.map((c, i) => (
+              <li key={i} className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 py-5">
+                <div className="min-w-0 flex-1 basis-64">
+                  <p className="font-display text-2xl font-medium leading-snug text-ink">{c.nombre}</p>
+                  <p className="mt-1 text-ink-soft">{c.emisor}</p>
+                  {c.detalle && <p className="mt-1 text-sm text-ink-muted">{c.detalle}</p>}
+                </div>
+                <CertificadoPreview cert={c} className="btn btn-ghost" />
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div {...reveal(1)}>
+          <h3 className="eyebrow border-b border-navy/25 pb-3">{f.idiomas.titulo}</h3>
+          <ul className="diamond-list mt-4 space-y-2 text-ink">
+            {f.idiomas.items.map((it, k) => (
+              <li key={k}>
+                <span className="uline">{it}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </Section>
   );

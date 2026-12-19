@@ -129,24 +129,28 @@ export const siteEn: Site = {
         detalle: "Complete secondary education.",
       },
     ],
-    bloques: [
-      {
-        titulo: "Subjects of interest",
-        items: ["Specialization in Private Law", "[[To complete: civil-law courses taken]]"],
-      },
-      {
-        titulo: "Certifications",
-        items: ["Cambridge English: First (FCE) — level C1, grade A", "Excel"],
-      },
-      {
-        titulo: "Languages",
-        items: ["Spanish — native", "English — full professional proficiency"],
-      },
-      {
-        titulo: "Academic honors and achievements",
-        items: ["[[To complete: scholarships, honors or participation in academic events, if any]]"],
-      },
-    ],
+    certificaciones: {
+      titulo: "Certifications",
+      items: [
+        {
+          ...es.formacion.certificaciones.items[0],
+          nombre: "Debate and Legal Argumentation Program",
+          emisor: "Faculty of Law, University of Buenos Aires",
+        },
+        {
+          ...es.formacion.certificaciones.items[1],
+          detalle: "Level C1 · grade A · 2022",
+        },
+        {
+          ...es.formacion.certificaciones.items[2],
+          detalle: "8 hours · December 2026",
+        },
+      ],
+    },
+    idiomas: {
+      titulo: "Languages",
+      items: ["Spanish — native", "English — full professional proficiency"],
+    },
   },
 
   areas: {
@@ -348,8 +352,16 @@ export const siteEn: Site = {
     copiarCorreo: "Copy the email: ",
     copiado: "Copied",
     correoCopiado: "Email copied to the clipboard",
+    verCertificado: "View certificate",
+    certificadoDe: "Certificate",
+    error404: "Error 404",
+    certNoDisponible: "Certificate not available",
+    certNoDisponibleTexto: "This certificate has not been uploaded yet. It will be available soon.",
+    paginaNoEncontrada: "Page not found",
+    paginaNoEncontradaTexto: "The address you are looking for does not exist or has been moved.",
+    volverInicio: "Back to home",
+    cargando: "Loading…",
     correoAsunto: "Professional inquiry – portfolio",
-    correoAsuntoContacto: "Inquiry from your portfolio",
     correoCuerpo: [
       "Hello Ana,",
       "",

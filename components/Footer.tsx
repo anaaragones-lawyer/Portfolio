@@ -7,6 +7,7 @@ import Seal from "./Seal";
 import CurriculumVitae, { IconoCV } from "./CurriculumVitae";
 import { esPendiente } from "./Rich";
 import { romano } from "@/lib/util";
+import { gmailUrl } from "@/lib/gmail";
 import linkedinLogo from "@/public/logos/linkedin.png";
 import gmailLogo from "@/public/logos/gmail.png";
 
@@ -24,7 +25,7 @@ export default function Footer({ nav }: { nav: Item[] }) {
   /* Gmail web (no mailto:) para no depender de que el dispositivo tenga un cliente de correo configurado: mismo
      mecanismo que el botón "Gmail" de Contacto.tsx. Acá, además, el cuerpo viene redactado: quien escribe solo
      completa el motivo entre corchetes y firma, así baja la fricción de arrancar desde cero. */
-  const gmailFooter = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(contacto.email)}&su=${encodeURIComponent(ui.correoAsunto)}&body=${encodeURIComponent(ui.correoCuerpo.join("\n"))}`;
+  const gmailFooter = gmailUrl(contacto.email, ui.correoAsunto, ui.correoCuerpo);
   /* El subrayado va solo en el texto (clase "sub"), no en el numeral ni en el logo */
   const vinculo = "group inline-flex items-center gap-3 py-1 text-ivory/85 transition-colors duration-[220ms] can-hover:hover:text-ivory";
   const sub = "underline decoration-ivory/25 underline-offset-4 transition-colors duration-[220ms] can-hover:group-hover:decoration-ivory";

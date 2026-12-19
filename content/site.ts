@@ -13,7 +13,14 @@
    confirmado.
    ───────────────────────────────────────────────────────────────────────────────────────────────────────────────── */
 
-export type Bloque = { titulo: string; items: string[] };
+export type Certificacion = {
+  nombre: string;
+  emisor: string;
+  detalle?: string;
+  /** Archivo del certificado dentro de /public (imagen o PDF). Si todavía no está cargado, la vista previa muestra un
+      error 404 con la identidad de la página; al subir el archivo con este mismo nombre, se ve solo. */
+  archivo: string;
+};
 
 export type Estudio = {
   /** Escudo de la institución (ruta dentro de /public); decorativo, el nombre ya está escrito al lado */
@@ -183,24 +190,34 @@ export const site = {
         detalle: "Formación secundaria completa.",
       },
     ] as Estudio[],
-    bloques: [
-      {
-        titulo: "Materias de interés",
-        items: ["Orientación en Derecho Privado", "[[Completar: materias cursadas del área civil]]"],
-      },
-      {
-        titulo: "Certificaciones",
-        items: ["Cambridge English: First (FCE) — nivel C1, calificación A", "Excel"],
-      },
-      {
-        titulo: "Idiomas",
-        items: ["Español — nativo", "Inglés — competencia profesional completa"],
-      },
-      {
-        titulo: "Distinciones y logros académicos",
-        items: ["[[Completar: becas, menciones o participación en jornadas, si los hubiera]]"],
-      },
-    ] as Bloque[],
+    /* Los archivos viven en /public/Certificaciones. El del Programa de Debate todavía no está cargado: hasta entonces
+       su vista previa muestra el error 404 de la marca. */
+    certificaciones: {
+      titulo: "Certificaciones",
+      items: [
+        {
+          nombre: "Programa de Debate y Argumentación Jurídica",
+          emisor: "Facultad de Derecho, Universidad de Buenos Aires",
+          archivo: "/Certificaciones/Debate y Argumentacion Juridica - UBA.jpg",
+        },
+        {
+          nombre: "Cambridge English: First (FCE)",
+          emisor: "Cambridge Assessment English",
+          detalle: "Nivel C1 · calificación A · 2022",
+          archivo: "/Certificaciones/C1 English - Cambridge.jpg",
+        },
+        {
+          nombre: "Excel",
+          emisor: "Santander Open Academy",
+          detalle: "8 horas · diciembre de 2026",
+          archivo: "/Certificaciones/Excel - Santander Open Academy.jpg",
+        },
+      ] as Certificacion[],
+    },
+    idiomas: {
+      titulo: "Idiomas",
+      items: ["Español — nativo", "Inglés — competencia profesional completa"],
+    },
   },
 
   /* ── Título III · Áreas de interés ───────────────────────────────────────────────────────────────────────── */
@@ -421,8 +438,16 @@ export const site = {
     copiarCorreo: "Copiar el correo: ",
     copiado: "Copiado",
     correoCopiado: "Correo copiado al portapapeles",
+    verCertificado: "Ver certificado",
+    certificadoDe: "Certificado",
+    error404: "Error 404",
+    certNoDisponible: "Certificado no disponible",
+    certNoDisponibleTexto: "Este certificado todavía no está cargado. Estará disponible próximamente.",
+    paginaNoEncontrada: "Página no encontrada",
+    paginaNoEncontradaTexto: "La dirección que busca no existe o fue movida.",
+    volverInicio: "Volver al inicio",
+    cargando: "Cargando…",
     correoAsunto: "Consulta profesional – portfolio",
-    correoAsuntoContacto: "Consulta desde su portfolio",
     correoCuerpo: [
       "Hola Ana,",
       "",
