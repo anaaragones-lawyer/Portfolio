@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  output: 'export',
   images: {
+    unoptimized: true,
     formats: ["image/avif", "image/webp"],
     deviceSizes: [360, 414, 512, 640, 768, 1024, 1280, 1920],
     imageSizes: [56, 96, 112, 256, 384],
