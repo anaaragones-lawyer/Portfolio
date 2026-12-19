@@ -49,8 +49,6 @@ export default function SectionStepper() {
       const h = estado.heading;
       const from = h && now < h.until && Math.abs(window.scrollY - h.y) > 4 ? h.y : window.scrollY;
       const headerBottom = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
-      const reach = window.innerHeight - Math.max(0, headerBottom) - 8;
-      const slack = Math.min(80, window.innerHeight * 0.1);
 
       const extras = Array.from(document.querySelectorAll<HTMLElement>("main [data-step]"))
         .map((el) => el.getBoundingClientRect())

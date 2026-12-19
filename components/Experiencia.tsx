@@ -15,8 +15,8 @@ export default function Experiencia({ numeral, tono }: { numeral: string; tono: 
   return (
     <Section id="experiencia" numeral={numeral} titulo={x.titulo} intro={x.intro} tono={tono}>
       <ol className="ml-1.5 md:ml-3">
-        {x.items.map((e) => (
-          <li key={`${e.organizacion}-${e.periodo}`} {...reveal()} className="relative pb-12 pl-8 last:pb-0 md:pl-12">
+        {x.items.map((e, i) => (
+          <li key={i} {...reveal()} className="relative pb-12 pl-8 last:pb-0 md:pl-12">
             <span aria-hidden="true" className="g-line-y absolute bottom-0 left-0 top-0 w-px bg-navy/30" />
             <span aria-hidden="true" className="g-stamp absolute -left-[5px] top-2 h-[9px] w-[9px] rotate-45 bg-burgundy" />
             <TypeBlock>
@@ -53,8 +53,8 @@ export default function Experiencia({ numeral, tono }: { numeral: string; tono: 
               </p>
               {e.funciones.length > 0 && (
                 <ul className="diamond-list mt-4 max-w-[62ch] space-y-2 text-ink">
-                  {e.funciones.map((f) => (
-                    <li key={f}>
+                  {e.funciones.map((f, k) => (
+                    <li key={k}>
                       <span className="uline">
                         <Rich texto={f} />
                       </span>
@@ -64,8 +64,8 @@ export default function Experiencia({ numeral, tono }: { numeral: string; tono: 
               )}
               {e.etiquetas.length > 0 && (
                 <ul className="mt-6 flex flex-wrap gap-2" aria-label={ui.temas}>
-                  {e.etiquetas.map((t) => (
-                    <li key={t} className="chip border border-navy/30 px-3 py-1 text-xs uppercase tracking-[0.12em] text-ink-muted">
+                  {e.etiquetas.map((t, k) => (
+                    <li key={k} className="chip border border-navy/30 px-3 py-1 text-xs uppercase tracking-[0.12em] text-ink-muted">
                       <span className="uline">
                         <Rich texto={t} />
                       </span>

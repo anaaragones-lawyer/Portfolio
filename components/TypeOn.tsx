@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import Rich, { esPendiente } from "./Rich";
 
 /* Efecto de tipeo para las tarjetas de información: el texto se "escribe" cuando la tarjeta entra en pantalla. Una sola
@@ -10,6 +10,13 @@ import Rich, { esPendiente } from "./Rich";
    otra (transition-delay). Al cambiar de idioma con la tarjeta ya revelada, las letras nuevas nacen visibles: no se
    vuelve a escribir. Sin JavaScript, o con "reducir movimiento", el texto se ve entero (ver .tw-char en globals.css).
    Para lectores de pantalla, cada texto va entero en un <span class="sr-only"> y las letras sueltas quedan ocultas. */
+
+/* Una vez terminada la escritura, el texto vuelve a ser un solo nodo de texto (cientos de <span> menos en la página) y
+   los cambios de idioma posteriores lo reemplazan sin animación. Fuera de un TypeBlock también es texto plano. */
+const Hecho = createContext(true);
+
+/* Lo que dura la escritura más larga de una tarjeta (título + cuerpo) más la transición de la última letra */
+const ESPERA_FINAL_MS = 2 * 1100 + 400;
 
 const PASO_MAX_MS = 16;
 const TOTAL_MAX_MS = 1100;
@@ -21,12 +28,14 @@ export const duracionTipeo = (texto: string) => Math.round(Array.from(texto).len
 export function TypeBlock({ children, className }: { children: React.ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [listo, setListo] = useState(false);
+  const [hecho, setHecho] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setListo(true);
+      setHecho(true);
       return;
     }
     const io = new IntersectionObserver(
@@ -41,15 +50,25 @@ export function TypeBlock({ children, className }: { children: React.ReactNode; 
     return () => io.disconnect();
   }, []);
 
+  useEffect(() => {
+    if (!listo) return;
+    const t = setTimeout(() => setHecho(true), ESPERA_FINAL_MS);
+    return () => clearTimeout(t);
+  }, [listo]);
+
   return (
-    <div ref={ref} data-typeblock="" className={`${listo ? "is-typed " : ""}${className ?? ""}`}>
-      {children}
-    </div>
+    <Hecho.Provider value={hecho}>
+      <div ref={ref} data-typeblock="" className={`${listo ? "is-typed " : ""}${className ?? ""}`}>
+        {children}
+      </div>
+    </Hecho.Provider>
   );
 }
 
 export default function TypeOn({ text, delay = 0 }: { text: string; delay?: number }) {
+  const hecho = useContext(Hecho);
   if (esPendiente(text)) return <Rich texto={text} />;
+  if (hecho) return <>{text}</>;
   const letras = Array.from(text);
   const p = paso(letras.length);
   return (

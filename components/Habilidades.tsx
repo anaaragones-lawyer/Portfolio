@@ -18,7 +18,7 @@ export default function Habilidades({ numeral, tono }: { numeral: string; tono: 
     <Section id="habilidades" numeral={numeral} titulo={h.titulo} intro={h.intro} tono={tono}>
       <ul className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
         {h.items.map((it, i) => (
-          <li key={it.nombre} {...reveal(i % 3)} className="hov hab">
+          <li key={i} {...reveal(i % 3)} className="hov hab">
             <TypeBlock>
             <article>
               <header>
@@ -32,8 +32,8 @@ export default function Habilidades({ numeral, tono }: { numeral: string; tono: 
                 <TypeOn text={it.descripcion} />
               </p>
               <ul className="diamond-list mt-4 space-y-2 text-ink">
-                {it.items.map((s) => (
-                  <li key={s}>
+                {it.items.map((s, k) => (
+                  <li key={k}>
                     <span className="uline">{s}</span>
                   </li>
                 ))}

@@ -36,8 +36,8 @@ export default function Recorrido() {
                     <TypeOn text={e.cuerpo} delay={duracionTipeo(e.titulo)} />
                   </p>
                   <ul className="mt-6 flex flex-wrap gap-2">
-                    {e.etiquetas.map((t) => (
-                      <li key={t} className="chip border border-navy/30 px-3 py-1 text-xs uppercase tracking-[0.12em] text-ink-muted">
+                    {e.etiquetas.map((t, k) => (
+                      <li key={k} className="chip border border-navy/30 px-3 py-1 text-xs uppercase tracking-[0.12em] text-ink-muted">
                         {t}
                       </li>
                     ))}

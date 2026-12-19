@@ -16,7 +16,7 @@ export default function Formacion({ numeral, tono }: { numeral: string; tono: "i
     <Section id="formacion" numeral={numeral} titulo={f.titulo} intro={f.intro} tono={tono}>
       <div className="space-y-6">
         {f.estudios.map((e, i) => (
-          <div key={e.titulo} {...reveal(i)}>
+          <div key={i} {...reveal(i)}>
           <TypeBlock>
           <article className="plate plate-hover p-6 md:p-12">
             <div className="grid gap-6 md:grid-cols-[208px_minmax(0,1fr)] md:gap-12">
@@ -64,11 +64,11 @@ export default function Formacion({ numeral, tono }: { numeral: string; tono: "i
 
       <div className="mt-16 grid gap-x-12 gap-y-12 sm:grid-cols-2">
         {f.bloques.map((b, i) => (
-          <div key={b.titulo} {...reveal(i % 2)}>
+          <div key={i} {...reveal(i % 2)}>
             <h3 className="eyebrow border-b border-navy/25 pb-3">{b.titulo}</h3>
             <ul className="diamond-list mt-4 space-y-2 text-ink">
-              {b.items.map((it) => (
-                <li key={it}>
+              {b.items.map((it, k) => (
+                <li key={k}>
                   <span className="uline">
                     <Rich texto={it} />
                   </span>

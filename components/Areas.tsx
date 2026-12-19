@@ -18,7 +18,7 @@ export default function Areas({ numeral, tono }: { numeral: string; tono: "ivory
       <ol>
         {a.items.map((it, i) => (
           <li
-            key={it.nombre}
+            key={i}
             {...reveal(i)}
             className="hov grid grid-cols-[40px_minmax(0,1fr)] gap-x-4 border-b border-navy/20 py-8 md:grid-cols-[64px_minmax(0,1fr)] md:gap-x-6"
           >

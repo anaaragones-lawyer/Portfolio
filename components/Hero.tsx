@@ -87,7 +87,7 @@ export default function Hero() {
 
         <dl className="rise mt-16 grid gap-8 border-t-4 border-double border-navy/30 pt-12 text-left sm:grid-cols-2" style={d(3)}>
           {portada.pilares.map((p, i) => (
-            <div key={p.rotulo} className={i > 0 ? "sm:border-l-4 sm:border-double sm:border-navy/30 sm:pl-12" : ""}>
+            <div key={i} className={i > 0 ? "sm:border-l-4 sm:border-double sm:border-navy/30 sm:pl-12" : ""}>
               <dt className="eyebrow">{p.rotulo}</dt>
               <dd className="mt-2">
                 <span className="display block text-3xl">{p.titulo}</span>
