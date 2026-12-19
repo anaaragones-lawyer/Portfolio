@@ -2,7 +2,6 @@ import Image from "next/image";
 import { ArrowUp } from "lucide-react";
 import { site } from "@/content/site";
 import Seal from "./Seal";
-import CopiarEmail from "./CopiarEmail";
 import CurriculumVitae, { IconoCV } from "./CurriculumVitae";
 import { esPendiente } from "./Rich";
 import { romano } from "@/lib/util";
@@ -20,6 +19,20 @@ export default function Footer({ nav }: { nav: Item[] }) {
   const { nombre, titulo, pie, contacto, cv } = site;
   const emailListo = !esPendiente(contacto.email);
   const linkedinCorto = contacto.linkedin.replace("https://www.", "").replace(/\/$/, "");
+  /* Gmail web (no mailto:) para no depender de que el dispositivo tenga un cliente de correo configurado: mismo
+     mecanismo que el botón "Gmail" de Contacto.tsx. Acá, además, el cuerpo viene redactado: quien escribe solo
+     completa el motivo entre corchetes y firma, así baja la fricción de arrancar desde cero. */
+  const asuntoCorreo = "Consulta profesional – portfolio";
+  const cuerpoCorreo = [
+    "Hola Ana,",
+    "",
+    "La contacto luego de ver su portfolio. Me interesa conversar sobre [una propuesta laboral / una consulta / un proyecto] vinculado a Derecho Civil.",
+    "",
+    "Quedo atenta a su respuesta para coordinar una llamada o una reunión breve.",
+    "",
+    "Saludos cordiales,",
+  ].join("\n");
+  const gmailFooter = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(contacto.email)}&su=${encodeURIComponent(asuntoCorreo)}&body=${encodeURIComponent(cuerpoCorreo)}`;
   /* El subrayado va solo en el texto (clase "sub"), no en el numeral ni en el logo */
   const vinculo = "group inline-flex items-center gap-3 py-1 text-ivory/85 transition-colors duration-[220ms] can-hover:hover:text-ivory";
   const sub = "underline decoration-ivory/25 underline-offset-4 transition-colors duration-[220ms] can-hover:group-hover:decoration-ivory";
@@ -55,13 +68,14 @@ export default function Footer({ nav }: { nav: Item[] }) {
             <ul className="mt-4 space-y-1">
               {emailListo && (
                 <li>
-                  <CopiarEmail email={contacto.email} className={`${vinculo} swap-row`}>
+                  <a href={gmailFooter} target="_blank" rel="noopener noreferrer" className={`${vinculo} swap-row`}>
                     <Image src={gmailLogo} alt="" width={20} height={20} className="h-5 w-5 shrink-0" />
                     <span className="swap">
                       <span className="swap__out">Correo electrónico</span>
                       <span className="swap__in">{contacto.email}</span>
                     </span>
-                  </CopiarEmail>
+                    <span className="sr-only">(se abre Gmail en una pestaña nueva, con un mensaje ya redactado)</span>
+                  </a>
                 </li>
               )}
               <li>

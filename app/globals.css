@@ -88,7 +88,7 @@ section[id] {
   top: 16px;
 }
 
-/* ── Barra de scroll con identidad (azul marino sobre marfil, cursor en cápsula, sin flechas) ────────────────── */
+/* ── Barra de scroll con identidad (borgoña sobre marfil, cursor en cápsula, sin flechas) ─────────────────────── */
 ::-webkit-scrollbar {
   width: 12px;
   height: 12px;
@@ -98,12 +98,12 @@ section[id] {
   border-left: 1px solid var(--rule);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgb(var(--c-navy) / 0.78);
+  background: rgb(var(--c-burgundy) / 0.85);
   border: 3px solid rgb(var(--c-parchment));
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgb(var(--c-burgundy));
+  background: rgb(var(--c-burgundy-deep));
 }
 ::-webkit-scrollbar-button {
   display: none;
@@ -111,7 +111,7 @@ section[id] {
 /* Firefox: si Chrome ve estas propiedades ignora los pseudoelementos de arriba, por eso van aparte */
 @supports not selector(::-webkit-scrollbar) {
   html {
-    scrollbar-color: rgb(var(--c-navy) / 0.78) rgb(var(--c-parchment));
+    scrollbar-color: rgb(var(--c-burgundy) / 0.85) rgb(var(--c-parchment));
     scrollbar-width: thin;
   }
 }
