@@ -1,0 +1,1060 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ───────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   TOKENS. Nada se decide "a ojo": espaciado en múltiplos de 4 px (4, 8, 12, 16, 24, 32, 48, 64, 96), escala
+   tipográfica fija (tailwind.config.ts), dos radios (2 px y círculo/píldora), una duración de transición.
+   Paleta 60-30-10: marfil (fondo), azul marino (estructura) y borgoña (acción). El carbón es solo texto.
+   Canales RGB para poder usar opacidades: bg-navy/20.
+   ─────────────────────────────────────────────────────────────────────────────────────────────────────────────── */
+:root {
+  --c-ivory: 247 242 232; /* #F7F2E8 fondo */
+  --c-parchment: 238 230 212; /* #EEE6D4 fondo alterno (secciones pares) */
+  --c-paper: 252 249 242; /* #FCF9F2 placas */
+  --c-ink: 31 35 40; /* #1F2328 texto (carbón, no negro puro) */
+  --c-ink-soft: 59 64 72; /* #3B4048 texto de párrafo */
+  --c-ink-muted: 86 91 99; /* #565B63 texto secundario (5,7:1 sobre marfil) */
+  --c-navy: 20 33 61; /* #14213D */
+  --c-navy-deep: 13 23 48; /* #0D1730 */
+  --c-burgundy: 110 31 49; /* #6E1F31 */
+  --c-burgundy-deep: 88 24 39; /* #581827 */
+
+  --rule: rgb(var(--c-navy) / 0.22);
+  --rule-strong: rgb(var(--c-navy) / 0.45);
+  --t: 220ms; /* transiciones de interacción: 150–250 ms */
+  --header-h: 64px;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  background: rgb(var(--c-ivory));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: rgb(var(--c-ivory));
+  color: rgb(var(--c-ink-soft));
+  font-family: var(--font-body), Baskerville, Georgia, serif;
+  font-size: 1rem;
+  line-height: 1.75;
+  font-kerning: normal;
+  font-feature-settings: "liga", "kern";
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Cada ancla queda debajo del encabezado fijo */
+section[id] {
+  scroll-margin-top: var(--header-h);
+}
+
+::selection {
+  background: rgb(var(--c-burgundy));
+  color: rgb(var(--c-ivory));
+}
+
+/* ── Foco visible: nunca se quita el contorno, se le da identidad ─────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid rgb(var(--c-burgundy));
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.on-dark :focus-visible,
+.on-dark:focus-visible {
+  outline-color: rgb(var(--c-ivory));
+}
+
+/* Enlace de salto para teclado y lectores de pantalla */
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: -80px;
+  z-index: 100;
+  background: rgb(var(--c-navy));
+  color: rgb(var(--c-ivory));
+  padding: 12px 16px;
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  transition: top var(--t) ease;
+}
+.skip-link:focus {
+  top: 16px;
+}
+
+/* ── Barra de scroll con identidad (azul marino sobre marfil, cursor en cápsula, sin flechas) ────────────────── */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(var(--c-parchment));
+  border-left: 1px solid var(--rule);
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--c-navy) / 0.78);
+  border: 3px solid rgb(var(--c-parchment));
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--c-burgundy));
+}
+::-webkit-scrollbar-button {
+  display: none;
+}
+/* Firefox: si Chrome ve estas propiedades ignora los pseudoelementos de arriba, por eso van aparte */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: rgb(var(--c-navy) / 0.78) rgb(var(--c-parchment));
+    scrollbar-width: thin;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   LENGUAJE VISUAL CLÁSICO: filetes dobles, placas con doble marco, puntos guía, versalitas.
+   ─────────────────────────────────────────────────────────────────────────────────────────────────────────────── */
+@layer components {
+  /* Rótulo en versalitas: etiquetas pequeñas, nunca párrafos */
+  .eyebrow {
+    font-family: var(--font-body), Georgia, serif;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: rgb(var(--c-burgundy));
+  }
+  .on-dark .eyebrow {
+    color: rgb(var(--c-ivory) / 0.72);
+  }
+
+  .display {
+    font-family: var(--font-display), Garamond, Georgia, serif;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    color: rgb(var(--c-navy));
+  }
+  .on-dark .display {
+    color: rgb(var(--c-ivory));
+  }
+
+  /* Filete doble (grabado): dos líneas finas con una separación */
+  .rule-double {
+    border: 0;
+    border-top: 4px double var(--rule-strong);
+    height: 0;
+  }
+  .on-dark .rule-double {
+    border-top-color: rgb(var(--c-ivory) / 0.38);
+  }
+
+  /* Placa: recuadro con doble marco (el exterior de 1 px y otro interior, como un diploma) */
+  .plate {
+    position: relative;
+    background: rgb(var(--c-paper));
+    border: 1px solid var(--rule-strong);
+    outline: 1px solid var(--rule);
+    outline-offset: -7px;
+  }
+  .on-dark .plate {
+    background: rgb(var(--c-navy-deep) / 0.55);
+    border-color: rgb(var(--c-ivory) / 0.4);
+    outline-color: rgb(var(--c-ivory) / 0.2);
+  }
+
+  /* Capitular de la primera línea de la presentación */
+  .dropcap::first-letter {
+    float: left;
+    font-family: var(--font-display), Garamond, Georgia, serif;
+    font-weight: 600;
+    font-size: 4.5rem;
+    line-height: 0.82;
+    padding: 0.4rem 0.6rem 0 0;
+    color: rgb(var(--c-burgundy));
+  }
+
+  /* Dato a completar: resaltado inconfundible (ver content/site.ts) */
+  mark.pendiente {
+    background: rgb(var(--c-burgundy) / 0.07);
+    color: rgb(var(--c-burgundy-deep));
+    border: 1px dashed rgb(var(--c-burgundy) / 0.6);
+    border-radius: 2px;
+    padding: 0 6px;
+    font-style: italic;
+    font-size: 0.92em;
+    line-height: inherit;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .on-dark mark.pendiente {
+    background: rgb(var(--c-ivory) / 0.1);
+    color: rgb(var(--c-ivory));
+    border-color: rgb(var(--c-ivory) / 0.55);
+  }
+
+  /* Botones: píldora (el segundo radio del sistema). Una sola acción principal por sección. */
+  /* Hover formal: un relleno avanza de izquierda a derecha detrás del texto (::before) y aparece un doble filete
+     interior (::after), como el segundo marco de una placa. Se activa con el mouse (hover) y con el teclado
+     (foco). Sin mouse, un toque solo cambia el color al presionar. */
+  .btn {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 0 24px;
+    border-radius: 9999px;
+    border: 1px solid transparent;
+    font-family: var(--font-body), Georgia, serif;
+    font-size: 0.875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color var(--t) ease, color var(--t) ease, border-color var(--t) ease, transform var(--t) ease;
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn-primary {
+    background: rgb(var(--c-burgundy));
+    color: rgb(var(--c-ivory));
+  }
+  .btn-ghost {
+    background: transparent;
+    color: rgb(var(--c-navy));
+    border-color: var(--rule-strong);
+  }
+  .btn[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+  .on-dark .btn-primary {
+    background: rgb(var(--c-ivory));
+    color: rgb(var(--c-navy));
+  }
+  .on-dark .btn-ghost {
+    color: rgb(var(--c-ivory));
+    border-color: rgb(var(--c-ivory) / 0.45);
+  }
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--sweep, rgb(var(--c-navy)));
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .btn::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border: 1px solid currentColor;
+    border-radius: 9999px;
+    opacity: 0;
+    transform: scale(0.97);
+    pointer-events: none;
+    transition: opacity 300ms ease, transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .btn-primary {
+    --sweep: rgb(var(--c-navy));
+  }
+  .btn-ghost {
+    --sweep: rgb(var(--c-navy));
+  }
+  .on-dark .btn-primary {
+    --sweep: rgb(var(--c-burgundy));
+  }
+  .on-dark .btn-ghost {
+    --sweep: rgb(var(--c-ivory));
+  }
+  .btn img {
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .btn[aria-disabled="true"]::before,
+  .btn[aria-disabled="true"]::after {
+    display: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn:not([aria-disabled="true"]):hover::before {
+      transform: scaleX(1);
+    }
+    .btn:not([aria-disabled="true"]):hover::after {
+      opacity: 0.5;
+      transform: none;
+    }
+    .btn-primary:hover {
+      color: rgb(var(--c-ivory));
+    }
+    .btn-ghost:hover {
+      color: rgb(var(--c-ivory));
+      border-color: rgb(var(--c-navy));
+    }
+    .on-dark .btn-primary:hover {
+      color: rgb(var(--c-ivory));
+    }
+    .on-dark .btn-ghost:hover {
+      color: rgb(var(--c-navy));
+      border-color: rgb(var(--c-ivory));
+    }
+    .btn-app:not([aria-disabled="true"]):hover img {
+      transform: scale(1.08);
+    }
+  }
+  .btn:focus-visible::before {
+    transform: scaleX(1);
+  }
+  .btn:focus-visible::after {
+    opacity: 0.5;
+    transform: none;
+  }
+  .btn-ghost:focus-visible {
+    color: rgb(var(--c-ivory));
+  }
+  .on-dark .btn-ghost:focus-visible {
+    color: rgb(var(--c-navy));
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn::before,
+    .btn::after,
+    .btn img {
+      transition: none;
+    }
+  }
+
+  /* Pastilla de app (regla de logos): logo PNG entero a la izquierda, nombre centrado, hueco simétrico a la
+     derecha. El margen horizontal de 12 px mantiene la esquina del logo dentro de la curva. */
+  .btn-app {
+    display: grid;
+    grid-template-columns: 24px 1fr 24px;
+    align-items: center;
+    width: 100%;
+    padding: 0 18px;
+    min-height: 48px;
+  }
+  .btn-app img {
+    width: 24px;
+    height: 24px;
+    border-radius: 0;
+    object-fit: contain;
+  }
+  .btn-app span {
+    text-align: center;
+  }
+}
+
+/* Viñeta de rombo (en lugar del punto genérico) */
+.diamond-list > li {
+  position: relative;
+  padding-left: 24px;
+}
+.diamond-list > li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0.78em;
+  width: 6px;
+  height: 6px;
+  background: rgb(var(--c-burgundy));
+  transform: rotate(45deg);
+}
+.on-dark .diamond-list > li::before {
+  background: rgb(var(--c-ivory) / 0.8);
+}
+
+/* Fondo de las secciones oscuras: rayado fino de grabado, casi invisible */
+.engraved {
+  background-image: repeating-linear-gradient(135deg, rgb(var(--c-ivory) / 0.035) 0 1px, transparent 1px 7px);
+}
+
+/* ───────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   MOVIMIENTO. Entradas con un solo IntersectionObserver (components/RevealObserver.tsx). Sin JS, o con JS que no
+   llegó a tiempo (3 s), todo se muestra. Con "reducir movimiento" no hay desplazamiento ni transición.
+   ─────────────────────────────────────────────────────────────────────────────────────────────────────────────── */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1), transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--d, 0) * 90ms);
+}
+.js [data-reveal].is-in,
+.reveal-all [data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Portada: entrada escalonada solo con CSS, EN PARALELO con la firma (no después): la bajada (portada.lema) es el
+   elemento más grande de la primera pantalla y decide el LCP, así que nunca espera a una animación puramente
+   decorativa como el trazo de la firma. Sin intro, un retraso corto (150 ms) alcanza para que no "aparezca de
+   golpe" antes de que el usuario llegue a mirar; con intro, espera a que el sello se haya ido del todo (no a que la
+   firma termine de escribirse, que son cosas independientes). */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    /* Oculto al teclado mientras no se ve: sin esto, Tab podía detenerse en un botón todavía invisible por la
+       demora de la animación (el "both" mantiene este estado hasta que empieza a dibujarse). */
+    visibility: hidden;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+  }
+}
+.rise {
+  animation: rise 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(150ms + var(--d, 0) * 120ms);
+}
+html.intro .rise {
+  animation-delay: calc(1800ms + var(--d, 0) * 120ms);
+}
+html.intro.intro-x .rise {
+  animation-delay: calc(150ms + var(--d, 0) * 120ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .rise {
+    animation: none;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   INTRO DE MARCA: el sello se traza y se desvanece. ~1,7 s, una vez por sesión, sin bloquear el contenido (que
+   está debajo desde el principio), se salta con un clic, un toque o una tecla, y no corre con "reducir movimiento"
+   (el script del <head> ni siquiera la activa). Solo se ve si <html> lleva la clase "intro".
+   ─────────────────────────────────────────────────────────────────────────────────────────────────────────────── */
+.seal-intro {
+  display: none;
+}
+html.intro .seal-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  background: rgb(var(--c-navy-deep));
+  animation: intro-out 520ms ease 1250ms forwards;
+}
+html.intro.intro-x .seal-intro {
+  animation: intro-out 220ms ease forwards;
+}
+@keyframes intro-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+.seal-intro svg {
+  width: min(62vw, 280px);
+  height: auto;
+  color: rgb(var(--c-ivory));
+}
+.seal-ring {
+  fill: none;
+  stroke: currentColor;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 900ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+.seal-ring.r2 {
+  animation-delay: 120ms;
+}
+.seal-ring.r3 {
+  animation-delay: 240ms;
+}
+.seal-ring.r4 {
+  animation-delay: 360ms;
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.seal-fade {
+  opacity: 0;
+  animation: fade-in 500ms ease 600ms forwards;
+}
+@keyframes fade-in {
+  to {
+    opacity: 1;
+  }
+}
+/* Con la intro desactivada o sin animaciones el sello en el encabezado se ve completo */
+.seal-static .seal-ring {
+  stroke-dasharray: none;
+  stroke-dashoffset: 0;
+  animation: none;
+}
+.seal-static .seal-fade {
+  opacity: 1;
+  animation: none;
+}
+
+/* ───────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   LA FIRMA. El nombre de la portada es UN solo trazo, el contorno del nombre completo en la tipografía cursiva
+   (Pinyon Script), calculado una sola vez en scripts/firma.mjs → content/firma.json. Se escribe de izquierda a
+   derecha: un borde suave, inclinado como la letra (102°), recorre el nombre y deja la tinta ya rellena detrás; no
+   hay contornos que se dibujan ni un relleno que aparece de golpe. Cuando termina, la rúbrica traza el subrayado de
+   un extremo al otro del nombre.
+   Cómo: una máscara de degradé (mask-image) cuyo corte se mueve con una variable registrada (@property --barrido,
+   un porcentaje que se anima): 0 % = nada visible; 109 % = todo visible (el 9 % es el ancho del borde suave).
+   Accesibilidad: el nombre real va en aria-label del <h1>; el SVG es decorativo (aria-hidden). Sin "reducir
+   movimiento", sin JavaScript o impreso, el nombre se ve entero y sólido desde el primer cuadro: el estado base de
+   abajo (sin máscara) es el final, y la máscara solo existe dentro de la regla @media. */
+@property --barrido {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 109%;
+}
+.firma {
+  color: rgb(var(--c-navy));
+}
+.firma-tinta path {
+  fill: currentColor;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .firma-tinta {
+    -webkit-mask-image: linear-gradient(102deg, #000 calc(var(--barrido) - 9%), transparent var(--barrido));
+    mask-image: linear-gradient(102deg, #000 calc(var(--barrido) - 9%), transparent var(--barrido));
+    animation: firma-escribe 1900ms cubic-bezier(0.45, 0.05, 0.35, 1) 250ms both;
+  }
+  html.intro .firma-tinta {
+    animation-delay: 1550ms;
+  }
+  html.intro.intro-x .firma-tinta {
+    animation-delay: 250ms;
+  }
+  /* La rúbrica empieza cuando la firma está llegando a su última letra */
+  .rubrica path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: trazar 700ms cubic-bezier(0.5, 0, 0.3, 1) 1800ms forwards;
+  }
+  html.intro .rubrica path {
+    animation-delay: 3100ms;
+  }
+  html.intro.intro-x .rubrica path {
+    animation-delay: 1800ms;
+  }
+}
+@keyframes firma-escribe {
+  from {
+    --barrido: 0%;
+  }
+  to {
+    --barrido: 109%;
+  }
+}
+@keyframes trazar {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   ENTRADAS FORMALES E HISTÓRICAS al llegar con el scroll (se disparan con la clase "is-in" que pone RevealObserver
+   en el [data-reveal] que las contiene). Siempre hay un estado final visible: sin JS, o si el observador no
+   arrancó (reveal-all), todo queda dibujado.
+   - g-draw-x: un filete que se traza de izquierda a derecha, como una regla sobre papel.
+   - g-stamp: lo que se estampa (numerales romanos, rombos, escudos): llega agrandado y gira hasta asentarse.
+   - g-develop: la fotografía se revela de sepia y escala de grises al color, como una placa fotográfica.
+   - g-line-y: la línea de tiempo se traza hacia abajo.
+   - fl-line / fl-gem: el ornamento de cada título se dibuja desde los extremos hasta el rombo central.
+   ─────────────────────────────────────────────────────────────────────────────────────────────────────────────── */
+.fl-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.fl-gem {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fl-line {
+    transition: stroke-dashoffset 1100ms cubic-bezier(0.22, 1, 0.36, 1) 200ms;
+  }
+  .fl-gem {
+    transition: transform 650ms cubic-bezier(0.2, 1.4, 0.4, 1) 800ms, opacity 400ms ease 800ms;
+  }
+  .g-draw-x {
+    transform-origin: left center;
+    transition: transform 1000ms cubic-bezier(0.22, 1, 0.36, 1) calc(150ms + var(--d, 0) * 90ms);
+  }
+  .g-stamp {
+    transform-origin: center;
+    transition: transform 700ms cubic-bezier(0.2, 1.4, 0.4, 1) calc(250ms + var(--d, 0) * 90ms),
+      opacity 400ms ease calc(250ms + var(--d, 0) * 90ms);
+  }
+  .g-develop {
+    transition: filter 1700ms ease 250ms, transform 1900ms cubic-bezier(0.22, 1, 0.36, 1) 250ms;
+  }
+  .g-line-y {
+    transform-origin: top center;
+    transition: transform 1100ms cubic-bezier(0.22, 1, 0.36, 1) 150ms;
+  }
+  .js:not(.reveal-all) [data-reveal]:not(.is-in) .fl-line {
+    stroke-dashoffset: 1;
+  }
+  .js:not(.reveal-all) [data-reveal]:not(.is-in) .fl-gem {
+    transform: scale(0) rotate(-90deg);
+    opacity: 0;
+  }
+  .js:not(.reveal-all) [data-reveal]:not(.is-in) .g-draw-x,
+  .js:not(.reveal-all) .g-draw-x[data-reveal]:not(.is-in) {
+    transform: scaleX(0);
+  }
+  .js:not(.reveal-all) [data-reveal]:not(.is-in) .g-stamp {
+    transform: scale(1.55) rotate(-9deg);
+    opacity: 0;
+  }
+  .js:not(.reveal-all) [data-reveal]:not(.is-in) .g-develop {
+    filter: grayscale(1) sepia(0.6) contrast(0.92) brightness(1.06);
+    transform: scale(1.07);
+  }
+  .js:not(.reveal-all) [data-reveal]:not(.is-in) .g-line-y {
+    transform: scaleY(0);
+  }
+  /* Un filete suelto que es en sí el elemento de entrada: no se desvanece, solo se traza */
+  .js .g-draw-x[data-reveal] {
+    opacity: 1;
+    transition-delay: 100ms;
+  }
+}
+
+/* Subrayado que se traza de izquierda a derecha al pasar el mouse por un ítem (habilidades, materias, certificaciones,
+   funciones, temas, nombres de áreas). Se aplica sobre el texto envuelto en .uline; solo con puntero fino. */
+.uline {
+  background-image: linear-gradient(var(--u, rgb(var(--c-burgundy))), var(--u, rgb(var(--c-burgundy))));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  padding-bottom: 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.on-dark .uline {
+  --u: rgb(var(--c-ivory));
+}
+@media (hover: hover) and (pointer: fine) {
+  .uline:hover,
+  .diamond-list > li:hover > .uline,
+  .chip:hover > .uline,
+  .hov:hover h3 .uline {
+    background-size: 100% 1px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .uline {
+    transition: none;
+  }
+}
+
+/* ── Interacciones formales con el mouse (solo con puntero fino; el celular no recibe un :hover pegado) ──────── */
+.plate-hover {
+  transition: box-shadow 400ms ease, transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.rule-double {
+  transition: border-color 400ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .plate-hover:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 28px -22px rgb(var(--c-navy) / 0.55);
+  }
+  .hov:hover .rule-double {
+    border-top-color: rgb(var(--c-burgundy) / 0.7);
+  }
+  .hov:hover .hov-num {
+    color: rgb(var(--c-navy));
+  }
+  .hov:hover .hov-dots {
+    border-color: rgb(var(--c-burgundy) / 0.75);
+  }
+  .hov:hover .hov-ref {
+    color: rgb(var(--c-burgundy));
+  }
+}
+.hov-num,
+.hov-dots,
+.hov-ref {
+  transition: color 350ms ease, border-color 350ms ease;
+}
+/* Los que además se animan al entrar conservan esa transición y suman la de color */
+@media (prefers-reduced-motion: no-preference) {
+  .hov-num.g-stamp {
+    transition: transform 700ms cubic-bezier(0.2, 1.4, 0.4, 1) calc(250ms + var(--d, 0) * 90ms),
+      opacity 400ms ease calc(250ms + var(--d, 0) * 90ms), color 350ms ease;
+  }
+  .hov-dots.g-draw-x {
+    transition: transform 1000ms cubic-bezier(0.22, 1, 0.36, 1) calc(150ms + var(--d, 0) * 90ms), border-color 350ms ease;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   RECORRIDO: motor de https://github.com/oso95/scroll-world (MIT) con el tema clásico del sitio. El motor se
+   configura con variables --sw-* y trae su propio CSS; acá se le pone la paleta, las dos familias del sitio y la
+   forma de los controles (rombos, filetes finos, esquinas de 2 px).
+   ─────────────────────────────────────────────────────────────────────────────────────────────────────────────── */
+.world {
+  position: relative;
+  background: rgb(var(--c-ivory));
+}
+.world .world__mount.sw-root {
+  --sw-bg: rgb(var(--c-ivory));
+  --sw-ink: rgb(var(--c-navy));
+  --sw-ink-soft: rgb(var(--c-ink-soft));
+  --sw-accent: rgb(var(--c-burgundy));
+  --sw-font-display: var(--font-display), Garamond, Georgia, serif;
+  --sw-font-body: var(--font-body), Baskerville, Georgia, serif;
+}
+/* Alto reservado desde el servidor: el pin (1 pantalla) más las 4 escenas (1 pantalla cada una). Así, cuando el motor se
+   monta (recién al acercarse la sección), nada se corre. El motor fija después el alto exacto en px. */
+.js .world {
+  min-height: calc(100vh * 5);
+}
+/* Con JavaScript la lista de respaldo queda solo para lectores de pantalla; sin JavaScript se ve entera */
+.js .world .world__fallback {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+/* Resplandor detrás del objeto (el dibujo es transparente): a la derecha en escritorio, arriba en celular */
+.world .sw-sky {
+  background: radial-gradient(46% 64% at 66% 52%, #fffdf8 0%, rgb(var(--c-ivory) / 0) 74%), rgb(var(--c-ivory));
+}
+@media (max-width: 860px) {
+  .world .sw-sky {
+    background: radial-gradient(78% 36% at 50% 27%, #fffdf8 0%, rgb(var(--c-ivory) / 0) 74%), rgb(var(--c-ivory));
+  }
+}
+/* Placa de papel detrás del texto: el motor lo dibuja sobre el dibujo de la escena, que en un punto cualquiera del
+   scroll puede quedar claro u oscuro. En vez de depender solo del degradé del motor (que se apaga a los 58vw), el
+   texto va sobre su propia placa, como el resto del sitio: así se lee igual en cualquier cuadro. */
+.world .sw-copy {
+  background: rgb(var(--c-paper) / 0.96);
+  outline: 1px solid rgb(var(--c-navy) / 0.14);
+  outline-offset: -8px;
+  border: 1px solid rgb(var(--c-navy) / 0.22);
+  padding: 32px 36px 36px;
+  box-shadow: 0 24px 48px -28px rgb(var(--c-navy) / 0.45);
+}
+/* Centrado vertical real (no el "top:50%; margin-top:-6vh" fijo del motor, pensado para un alto parejo): con la
+   placa de papel, el período más largo (la estación "Práctica", con tres etiquetas) pasaba su borde de arriba más
+   abajo que las demás y se veía "caída". No se puede centrar con "transform: translateY(-50%)": el motor mueve esta
+   misma placa con un `transform` puesto por JS en cada cuadro del scroll (un leve parallax), y un estilo inline
+   siempre gana sobre una regla de hoja de estilos, así que pisaría cualquier transform de acá. "top:0; bottom:0;
+   margin-top/bottom:auto" sí funciona sin usar transform: centra una caja de alto propio (no un alto fijo) dentro
+   del espacio disponible, sin estirarla a toda la pantalla (eso pasaría con display:flex en el propio .sw-copy, que
+   ya se probó y se descartó: la placa terminaba ocupando el alto entero del escenario). Solo en escritorio: en el
+   celular el motor ancla la placa abajo, pegada al borde inferior, y eso se mantiene. */
+@media (min-width: 861px) {
+  .world .sw-copy {
+    top: 0;
+    bottom: 0;
+    margin-top: auto;
+    margin-bottom: auto;
+    height: fit-content;
+  }
+}
+.world .sw-copy__num {
+  font-family: var(--font-display), Garamond, Georgia, serif;
+  font-style: italic;
+  font-size: 1.0625rem;
+  letter-spacing: 0.12em;
+  color: rgb(var(--c-ink-muted));
+}
+.world .sw-copy__eyebrow {
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.22em;
+}
+.world .sw-copy__title {
+  font-weight: 700;
+  letter-spacing: -0.008em;
+  line-height: 1.08;
+  color: rgb(var(--c-navy));
+  font-size: clamp(2.25rem, 4.4vw, 3.75rem);
+}
+.world .sw-copy__body {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: rgb(var(--c-ink));
+  max-width: 42ch;
+}
+.world .sw-copy__tags li {
+  border-radius: 2px;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgb(var(--c-ink-soft));
+  border-color: rgb(var(--c-navy) / 0.35);
+}
+.world .sw-route::before {
+  width: 1px;
+  opacity: 0.35;
+}
+.world .sw-route__dot i {
+  border-radius: 0;
+  transform: rotate(45deg);
+}
+.world .sw-route__dot:hover i {
+  transform: rotate(45deg) scale(1.25);
+}
+.world .sw-route__dot.is-active i {
+  transform: rotate(45deg) scale(1.45);
+}
+/* La etiqueta de la estación activa no se queda fija sobre el dibujo: aparece solo al pasar el mouse o con el foco */
+.world .sw-route__dot.is-active .sw-route__label {
+  opacity: 0;
+}
+.world .sw-route__dot:hover .sw-route__label,
+.world .sw-route__dot:focus-visible .sw-route__label {
+  opacity: 1;
+}
+.world .sw-route__label {
+  font-family: var(--font-body), Georgia, serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-radius: 2px;
+}
+@media (max-width: 860px) {
+  .world .sw-copy {
+    padding: 22px 22px 26px;
+    outline-offset: -6px;
+  }
+  .world .sw-copy__title {
+    font-size: clamp(1.875rem, 7.4vw, 2.5rem);
+  }
+  .world .sw-copy__body {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+}
+
+/* ── Placa "Copiado": confirma que el correo se copió al portapapeles (CopiarEmail.tsx), sin mover nada alrededor. */
+.copiado-aviso {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translate(-50%, 4px);
+  white-space: nowrap;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(var(--c-ivory));
+  background: rgb(var(--c-burgundy));
+  padding: 5px 11px;
+  border-radius: 2px;
+  box-shadow: 0 8px 16px -8px rgb(var(--c-navy) / 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.copiado-aviso::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: rgb(var(--c-burgundy));
+}
+.copiado-aviso.is-on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .copiado-aviso {
+    transition: opacity 120ms linear;
+  }
+}
+
+/* ── Contacto del pie: «Correo electrónico» y «LinkedIn» se transforman en el dato real ───────────────────────────
+   Misma dinámica que el pie del portfolio de Bellido: el nombre y el dato comparten celda (la fila mide lo del dato y
+   nada se corre); con el mouse o el foco del teclado, el nombre sube y se apaga, el dato sube desde abajo y un filete
+   fino se traza debajo. Sin mouse (pantalla táctil) se muestra el dato directo, porque no hay hover para descubrirlo.
+   Con "reducir movimiento" solo se funden. */
+.swap {
+  position: relative;
+  display: inline-grid;
+  align-items: center;
+  /* La celda mide lo que ocupa el más ancho de los dos textos (el correo, más largo que "Correo electrónico"): sin
+     esto, un <button> (a diferencia de un <a>) centra por defecto el texto más corto en ese ancho. */
+  justify-items: start;
+}
+.swap > span {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+}
+.swap::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.75;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.swap__out {
+  transition: opacity 260ms ease, transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.swap__in {
+  opacity: 0;
+  transform: translateY(9px);
+  transition: opacity 340ms ease 60ms, transform 420ms cubic-bezier(0.22, 1, 0.36, 1) 60ms;
+}
+.swap-row:focus-visible .swap__out {
+  opacity: 0;
+  transform: translateY(-9px);
+}
+.swap-row:focus-visible .swap__in {
+  opacity: 1;
+  transform: none;
+}
+.swap-row:focus-visible .swap::after {
+  transform: scaleX(1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .swap-row:hover .swap__out {
+    opacity: 0;
+    transform: translateY(-9px);
+  }
+  .swap-row:hover .swap__in {
+    opacity: 1;
+    transform: none;
+  }
+  .swap-row:hover .swap::after {
+    transform: scaleX(1);
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  .swap__out {
+    opacity: 0;
+  }
+  .swap__in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .swap__out,
+  .swap__in {
+    transform: none !important;
+  }
+  .swap::after {
+    transition: none;
+  }
+}
+
+/* ── Impresión: el perfil se puede imprimir como una hoja sobria ─────────────────────────────────────────────── */
+@media print {
+  header[data-site-header],
+  .seal-intro,
+  .skip-link {
+    display: none !important;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  .js [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .rise {
+    animation: none !important;
+  }
+}
+
+/* ── Curriculum Vitae: ventana con la vista previa del PDF (CurriculumVitae.tsx) ──────────────────────────────────
+   Un <dialog> sin marco propio: la placa de doble marco (.plate) la dibuja el componente. Alto fijo para que el PDF
+   tenga lugar de sobra (dvh: sigue a la barra de direcciones del celular). La entrada es un fundido corto con un
+   leve ascenso; con "reducir movimiento" aparece sin animar. */
+.cv-dialog {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: rgb(var(--c-ink-soft));
+  width: min(56rem, calc(100vw - 1.5rem));
+  max-width: none;
+  height: min(92dvh, 62rem);
+  max-height: none;
+  margin: auto;
+  overflow: visible;
+}
+.cv-dialog:not([open]) {
+  display: none;
+}
+.cv-dialog::backdrop {
+  background: rgb(var(--c-navy-deep) / 0.74);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cv-dialog[open] {
+    animation: cv-entrada 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .cv-dialog[open]::backdrop {
+    animation: cv-fondo 280ms ease both;
+  }
+}
+@keyframes cv-entrada {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+}
+@keyframes cv-fondo {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ── Habilidades: cada grupo es una subgrilla de 4 filas (encabezado, filete, descripción, punteo) de la lista, para
+   que esas partes queden alineadas entre las tarjetas de una misma fila (Habilidades.tsx). <article> no genera caja
+   propia: sus cuatro hijos son las filas. Sin soporte de subgrid, cada tarjeta se apila como antes. */
+.hab {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  padding-bottom: 3rem;
+}
+.hab > article {
+  display: contents;
+}
+@supports not (grid-template-rows: subgrid) {
+  .hab {
+    display: block;
+    grid-row: auto;
+  }
+  .hab > article {
+    display: block;
+  }
+}

@@ -1,0 +1,31 @@
+# CLAUDE.md — anaaragones
+
+Portfolio profesional de Ana Cecilia Aragonés (estudiante de Abogacía, UBA). Next.js 14 App Router, TypeScript, Tailwind, Framer Motion. Mismo stack y mismas convenciones que el portfolio de Matías Bellido.
+
+## Memoria del proyecto: el vault de Obsidian
+El vault de Matías es la memoria persistente de este repo (su ubicación está en el CLAUDE.md global de Matías). Antes de trabajar acá, leé:
+- `proyectos/anaaragones.md`: decisiones, convenciones y registro del repo. Al terminar algo relevante, agregá una entrada fechada en "🗒️ Registro" (nunca borres las anteriores).
+- `aprendizajes/buenas-practicas.md` y `aprendizajes/errores-de-claude-code.md`.
+- Reglas web: `reutilizable/legal-ux-master-guidelines.md`, `reutilizable/visual-design-system.md`.
+- Receta de este diseño: `reutilizable/receta-portfolio-clasico-legal.md`.
+
+## Comandos
+- `npm run dev`. No corras `npm run build` con un `next dev` vivo: se pisan en `.next`.
+- `npm run typecheck`, `npm run lint`, `npm run pendientes` (lista los `[[Completar: …]]` que faltan).
+- `node scripts/escenas.mjs`: regenera las escenas del recorrido (`public/recorrido/*.webp` + `content/recorrido.json`).
+- `node scripts/firma.mjs`: regenera el trazo de la firma (`content/firma.json`) si cambia `site.nombre`.
+- El CV vive en `public/Ana_Aragones_CV.pdf` y se configura en `site.cv` (`content/site.ts`): botón «Curriculum Vitae» en el pie y «Ver CV» en Contacto, los dos abren `components/CurriculumVitae.tsx`. Para actualizarlo, reemplazar el PDF con el mismo nombre.
+
+## Convenciones
+- **Todo el texto vive en `content/site.ts`**; los componentes no llevan texto propio. Un dato que no figura en el perfil de Ana se escribe `[[Completar: …]]`: nunca se inventa.
+- Texto en **primera persona**, español rioplatense formal (se trata de «usted» al visitante), con **tono seguro y declarativo**: verbos activos en primera persona ("gestioné", "resolví", "analicé"), nunca hedging pasivo ("estoy abierta a", "busco ver si"). Firme sin inflar: nunca se agrega un título, un logro o una cifra que Ana no haya dado. Sin datos de clientes ni de causas (secreto profesional).
+- Tres reglas visuales: paleta 60-30-10 (marfil, azul marino, borgoña), escala fija de espaciado y tipografía, dos radios (2 px y píldora). Cormorant Garamond y Libre Baskerville; Pinyon Script solo para la firma de la portada (como un único trazo del nombre completo, no como texto de CSS: ver `scripts/firma.mjs`; se anima con una máscara y `@property --barrido`, sin ajustes manuales por palabra).
+- Los botones de apps llevan el logo PNG entero, sin fondo blanco (`public/logos/`).
+- **El Hero (portada) nunca lleva un botón que saque del sitio**: ahí solo va el CTA interno ("Contactar", ancla a `#contacto`). Los botones externos (Gmail, LinkedIn) van únicamente en la sección Contacto y en el pie.
+- El correo se copia al portapapeles con un clic (`components/CopiarEmail.tsx`), no abre `mailto:` directo: no todo el que lo vea tiene un cliente de correo configurado en ese dispositivo.
+- Entradas por scroll: `data-reveal` + un solo `RevealObserver`; las animaciones de entrada (`g-*`, `fl-*`) viven en `app/globals.css` y siempre tienen estado final visible sin JS y con «reducir movimiento».
+- **El contenido que decide el LCP (la bajada de la portada) nunca espera a una animación decorativa** (la firma, la rúbrica): corre en su propio timeline corto, en paralelo. Antes de alargar o resecuenciar cualquier animación de entrada, medir LCP de nuevo (`perf.cjs`, Playwright + CPU 4×, en `reutilizable/codigo/` o rehacerlo con `PerformanceObserver`).
+- El primer render no depende de `useReducedMotion` ni de `matchMedia` (hidratación): se resuelve con CSS.
+- Navegación con flechas (`SectionStepper.tsx`): de sección en sección, salvo adentro del recorrido (`.world`), donde va estación por estación (`lib/estacionesPuente.ts` conecta con `ScrollWorld.tsx`) para no saltearse ninguna.
+- Código con barras invertidas: se escribe con Write/Edit, nunca por heredoc.
+- El repo es público: nada de rutas personales, tokens ni datos de terceros en código o comentarios. El teléfono de Ana no se publica salvo que lo pida.
