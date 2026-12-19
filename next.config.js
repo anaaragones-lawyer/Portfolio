@@ -12,7 +12,12 @@ const nextConfig = {
   // directo a una sub-ruta (no la portada) da 404.
   trailingSlash: true,
   images: {
-    unoptimized: true,
+    // Reemplaza "unoptimized: true": ese modo no antepone basePath a los <img> de next/image (sí
+    // lo hace a JS/CSS), así que en GitHub Pages las fotos y logos no cargaban. Este loader hace lo
+    // mismo que "unoptimized" (ningún reescalado real: no hay servidor de optimización en un host
+    // estático) pero sí agrega el prefijo.
+    loader: "custom",
+    loaderFile: "./lib/imageLoader.js",
     formats: ["image/avif", "image/webp"],
     deviceSizes: [360, 414, 512, 640, 768, 1024, 1280, 1920],
     imageSizes: [56, 96, 112, 256, 384],

@@ -1,5 +1,6 @@
 import { site } from "@/content/site";
 import geometria from "@/content/recorrido.json";
+import { withBasePath } from "@/lib/basePath";
 import ScrollWorld, { type Escena, type Portal } from "./ScrollWorld";
 
 /* Recorrido: una escena que avanza con el scroll (motor scroll-world, modo de capas). Es un interludio entre la
@@ -13,8 +14,11 @@ export default function Recorrido() {
   const r = site.recorrido;
   const escenas: Escena[] = r.estaciones.map((e, i) => {
     const g = geometria[i];
-    const base = `${g.imagenes}-base.webp`;
-    const baseM = `${g.imagenes}-base-m.webp`;
+    // scrub-engine.js asigna estas rutas directo a img.src: a diferencia de next/image, no pasan por
+    // ningún loader que anteponga basePath, así que hay que hacerlo acá.
+    const imagenes = withBasePath(g.imagenes);
+    const base = `${imagenes}-base.webp`;
+    const baseM = `${imagenes}-base-m.webp`;
     return {
       id: e.id,
       label: e.etiqueta,
@@ -26,8 +30,8 @@ export default function Recorrido() {
       stillMobile: baseM,
       base,
       baseMobile: baseM,
-      float: `${g.imagenes}-float.webp`,
-      floatMobile: `${g.imagenes}-float-m.webp`,
+      float: `${imagenes}-float.webp`,
+      floatMobile: `${imagenes}-float-m.webp`,
       depth: g.depth,
       view: g.view as Escena["view"],
       viewMobile: g.viewMovil as Escena["viewMobile"],
