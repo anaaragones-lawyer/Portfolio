@@ -1,6 +1,16 @@
+/* GitHub Pages sirve el sitio bajo /<repo>, no en la raíz del dominio: en ese build, el workflow
+   pasa NEXT_PUBLIC_BASE_PATH="/anaaragones" para que Next.js anteponga esa ruta a cada asset. En
+   local (npm run dev/build) queda vacía y el sitio sigue sirviéndose desde la raíz. */
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'export',
+  basePath,
+  assetPrefix: basePath ? `${basePath}/` : undefined,
+  // Un host estático como GitHub Pages no reescribe "/ruta" a "/ruta/index.html": sin esto, entrar
+  // directo a una sub-ruta (no la portada) da 404.
+  trailingSlash: true,
   images: {
     unoptimized: true,
     formats: ["image/avif", "image/webp"],
@@ -12,6 +22,8 @@ const nextConfig = {
   poweredByHeader: false,
   // Mismos encabezados de seguridad que el portfolio de Bellido: sin rastreo de tipo de archivo, referer recortado
   // a otros sitios, nadie puede meter el sitio en un iframe ajeno y sin acceso a cámara, micrófono ni ubicación.
+  // Con "output: export" Next.js no los puede aplicar (un host estático como GitHub Pages no corre su servidor):
+  // quedan listos para cuando el sitio se sirva desde algo que sí ejecute Next.js (p. ej. Vercel, sin export).
   async headers() {
     return [
       {

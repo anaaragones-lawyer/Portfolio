@@ -4,6 +4,7 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Download, FileText, X } from "lucide-react";
 import { site } from "@/content/site";
+import { withBasePath } from "@/lib/basePath";
 import Rich from "./Rich";
 
 /* Botón del pie que abre el Curriculum Vitae en una ventana, sin salir de la página (mismo recurso que el portfolio de
@@ -68,7 +69,7 @@ export default function CurriculumVitae({ className, children }: { className?: s
 
           <div className="flex items-center gap-3">
             {cv.archivo && (
-              <a href={cv.archivo} download={cv.nombreDescarga} className="btn btn-primary">
+              <a href={withBasePath(cv.archivo)} download={cv.nombreDescarga} className="btn btn-primary">
                 <Download size={16} strokeWidth={1.6} aria-hidden="true" />
                 {cv.descargar}
               </a>
@@ -89,7 +90,7 @@ export default function CurriculumVitae({ className, children }: { className?: s
           {cv.archivo ? (
             abierto && (
               <iframe
-                src={`${cv.archivo}#view=FitH`}
+                src={`${withBasePath(cv.archivo)}#view=FitH`}
                 title={`${cv.titulo} de ${nombre}`}
                 className="block h-full w-full border border-navy/30 bg-white shadow-[0_14px_28px_-18px_rgb(var(--c-navy)/0.55)]"
               />
