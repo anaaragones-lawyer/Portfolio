@@ -1,5 +1,7 @@
+"use client";
+
 import Image from "next/image";
-import { site } from "@/content/site";
+import { useSite } from "./LanguageProvider";
 import Fleuron from "./Ornament";
 import Seal from "./Seal";
 import { FileText } from "lucide-react";
@@ -16,9 +18,9 @@ import gmailLogo from "@/public/logos/gmail.png";
    dispositivo sin un cliente de correo configurado. Sin formulario: no se recibe ni se guarda ningún dato, así que
    no hay nada que consentir ni que borrar. */
 export default function Contacto({ numeral }: { numeral: string }) {
-  const c = site.contacto;
+  const { contacto: c, cv, ui } = useSite();
   const emailListo = !esPendiente(c.email);
-  const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(c.email)}&su=${encodeURIComponent("Consulta desde su portfolio")}`;
+  const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(c.email)}&su=${encodeURIComponent(ui.correoAsuntoContacto)}`;
 
   const filas: { clave: string; rotulo: string; valor: React.ReactNode }[] = [
     {
@@ -83,7 +85,7 @@ export default function Contacto({ numeral }: { numeral: string }) {
                  principal. Abre la misma ventana de vista previa que el pie (sin salir de la página). */}
               <CurriculumVitae className="btn btn-primary btn-app sm:col-span-2">
                 <FileText size={22} strokeWidth={1.6} aria-hidden="true" />
-                <span>{site.cv.ver}</span>
+                <span>{cv.ver}</span>
                 <span aria-hidden="true" />
               </CurriculumVitae>
               {emailListo ? (
@@ -91,7 +93,7 @@ export default function Contacto({ numeral }: { numeral: string }) {
                   <Image src={gmailLogo} alt="" width={24} height={24} />
                   <span>Gmail</span>
                   <span aria-hidden="true" />
-                  <span className="sr-only">(se abre en una pestaña nueva)</span>
+                  <span className="sr-only">{ui.nuevaPestana}</span>
                 </a>
               ) : (
                 <span role="link" aria-disabled="true" className="btn btn-ghost btn-app">
@@ -104,7 +106,7 @@ export default function Contacto({ numeral }: { numeral: string }) {
                 <Image src={linkedinLogo} alt="" width={24} height={24} />
                 <span>LinkedIn</span>
                 <span aria-hidden="true" />
-                <span className="sr-only">(se abre en una pestaña nueva)</span>
+                <span className="sr-only">{ui.nuevaPestana}</span>
               </a>
             </div>
           </div>

@@ -5,6 +5,7 @@ import { AnimatePresence, m } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import Seal from "./Seal";
 import { romano } from "@/lib/util";
+import { useLanguage } from "./LanguageProvider";
 
 type Item = { id: string; label: string };
 
@@ -12,6 +13,8 @@ type Item = { id: string; label: string };
    desliza (layoutId, como la píldora del menú del portfolio de Bellido). Debajo de 1024 px pasa a un menú que se
    despliega: botón con aria-expanded, se cierra con Escape, con un clic afuera o al elegir una sección. */
 export default function Header({ nombre, nav }: { nombre: string; nav: Item[] }) {
+  const { locale, setLocale, site } = useLanguage();
+  const { ui } = site;
   const [activa, setActiva] = useState("inicio");
   const [abierto, setAbierto] = useState(false);
   const botonRef = useRef<HTMLButtonElement>(null);
@@ -68,14 +71,14 @@ export default function Header({ nombre, nav }: { nombre: string; nav: Item[] })
         <a
           href="#inicio"
           className="flex min-w-0 items-center gap-3 text-navy xl:shrink-0"
-          aria-label={`${nombre}: ir al inicio`}
+          aria-label={`${nombre}: ${ui.irInicio}`}
           onClick={() => setAbierto(false)}
         >
           <Seal variant="mini" statico className="h-9 w-9 shrink-0" />
-          <span className="display truncate text-xl leading-none sm:text-2xl">{nombre}</span>
+          <span className="display truncate text-lg leading-none min-[420px]:text-xl sm:text-2xl">{nombre}</span>
         </a>
 
-        <nav aria-label="Principal" className="hidden xl:block">
+        <nav aria-label={ui.navPrincipal} className="hidden xl:block">
           <ul className="flex items-center gap-6">
             {nav.map((n) => {
               const actual = activa === n.id;
@@ -103,17 +106,35 @@ export default function Header({ nombre, nav }: { nombre: string; nav: Item[] })
           </ul>
         </nav>
 
+        <div className="flex shrink-0 items-center gap-1 sm:gap-3">
+          <button
+            type="button"
+            onClick={() => setLocale(locale === "es" ? "en" : "es")}
+            aria-label={ui.cambiarIdioma}
+            aria-pressed={locale === "en"}
+            className="inline-flex h-10 items-center gap-1 rounded-full border border-navy/35 px-2.5 sm:gap-1.5 sm:px-3 text-xs font-semibold uppercase tracking-[0.15em] text-ink-muted transition-colors duration-[220ms] can-hover:hover:bg-navy can-hover:hover:text-ivory active:bg-navy active:text-ivory"
+          >
+            <span aria-hidden="true" className={locale === "es" ? "text-burgundy" : ""}>
+              ES
+            </span>
+            <span aria-hidden="true">/</span>
+            <span aria-hidden="true" className={locale === "en" ? "text-burgundy" : ""}>
+              EN
+            </span>
+          </button>
+
         <button
           ref={botonRef}
           type="button"
           className="-mr-2 grid h-12 w-12 place-items-center text-navy xl:hidden"
           aria-expanded={abierto}
           aria-controls="menu-movil"
-          aria-label={abierto ? "Cerrar el menú" : "Abrir el menú"}
+          aria-label={abierto ? ui.cerrarMenu : ui.abrirMenu}
           onClick={() => setAbierto((v) => !v)}
         >
           {abierto ? <X size={24} strokeWidth={1.5} aria-hidden="true" /> : <Menu size={24} strokeWidth={1.5} aria-hidden="true" />}
         </button>
+        </div>
       </div>
 
       <AnimatePresence>
@@ -127,7 +148,7 @@ export default function Header({ nombre, nav }: { nombre: string; nav: Item[] })
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
             className="absolute inset-x-0 top-full border-b-4 border-double border-navy/30 bg-ivory xl:hidden"
           >
-            <nav aria-label="Secciones" className="mx-auto max-w-[1120px] px-4 py-4 sm:px-6 md:px-12">
+            <nav aria-label={ui.navSecciones} className="mx-auto max-w-[1120px] px-4 py-4 sm:px-6 md:px-12">
               <ol>
                 {nav.map((n, i) => (
                   <li key={n.id} className="border-b border-navy/15 last:border-b-0">

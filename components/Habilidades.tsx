@@ -1,4 +1,7 @@
-import { site } from "@/content/site";
+"use client";
+
+import { useSite } from "./LanguageProvider";
+import TypeOn, { TypeBlock } from "./TypeOn";
 import Section from "./Section";
 import { reveal } from "@/lib/util";
 
@@ -10,19 +13,24 @@ import { reveal } from "@/lib/util";
    ocupe dos renglones y otra uno. El espacio entre filas va como padding de cada grupo (no como gap de la lista),
    porque la subgrilla hereda el gap de la grilla madre. */
 export default function Habilidades({ numeral, tono }: { numeral: string; tono: "ivory" | "parchment" }) {
-  const h = site.habilidades;
+  const { habilidades: h, ui } = useSite();
   return (
     <Section id="habilidades" numeral={numeral} titulo={h.titulo} intro={h.intro} tono={tono}>
       <ul className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
         {h.items.map((it, i) => (
           <li key={it.nombre} {...reveal(i % 3)} className="hov hab">
+            <TypeBlock>
             <article>
               <header>
-                <p className="eyebrow">Artículo {i + 1}</p>
+                <p className="eyebrow">
+                  {ui.articulo} {i + 1}
+                </p>
                 <h3 className="display mt-2 text-2xl">{it.nombre}</h3>
               </header>
               <hr className="rule-double g-draw-x mt-4" />
-              <p className="mt-4 italic text-ink-muted">{it.descripcion}</p>
+              <p className="mt-4 italic text-ink-muted">
+                <TypeOn text={it.descripcion} />
+              </p>
               <ul className="diamond-list mt-4 space-y-2 text-ink">
                 {it.items.map((s) => (
                   <li key={s}>
@@ -31,6 +39,7 @@ export default function Habilidades({ numeral, tono }: { numeral: string; tono: 
                 ))}
               </ul>
             </article>
+            </TypeBlock>
           </li>
         ))}
       </ul>

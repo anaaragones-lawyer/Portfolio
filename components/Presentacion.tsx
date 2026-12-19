@@ -1,5 +1,7 @@
+"use client";
+
 import Image from "next/image";
-import { site } from "@/content/site";
+import { useSite } from "./LanguageProvider";
 import Section from "./Section";
 import Seal from "./Seal";
 import Rich from "./Rich";
@@ -9,7 +11,7 @@ import { reveal } from "@/lib/util";
    la foto se revela de sepia al color como una placa fotográfica y el sello se estampa en la esquina (g-develop y
    g-stamp, ver globals.css). Sin foto configurada se dibuja el sello grande con un aviso de dato pendiente. */
 export default function Presentacion({ numeral, tono }: { numeral: string; tono: "ivory" | "parchment" }) {
-  const p = site.presentacion;
+  const p = useSite().presentacion;
   return (
     <Section id="presentacion" numeral={numeral} titulo={p.titulo} intro={p.intro} tono={tono}>
       <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-16">

@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
-import { site } from "@/content/site";
+import { useSite } from "./LanguageProvider";
+import TypeOn, { TypeBlock } from "./TypeOn";
 import Section from "./Section";
 import Rich from "./Rich";
 import { reveal } from "@/lib/util";
@@ -8,16 +11,17 @@ import { reveal } from "@/lib/util";
    institución (decorativo: el nombre ya está escrito, por eso alt vacío). Debajo, los bloques de materias,
    certificaciones, idiomas y distinciones. Los escudos se estampan al entrar (g-stamp). */
 export default function Formacion({ numeral, tono }: { numeral: string; tono: "ivory" | "parchment" }) {
-  const f = site.formacion;
+  const { formacion: f, ui } = useSite();
   return (
     <Section id="formacion" numeral={numeral} titulo={f.titulo} intro={f.intro} tono={tono}>
       <div className="space-y-6">
         {f.estudios.map((e, i) => (
           <div key={e.titulo} {...reveal(i)}>
+          <TypeBlock>
           <article className="plate plate-hover p-6 md:p-12">
             <div className="grid gap-6 md:grid-cols-[208px_minmax(0,1fr)] md:gap-12">
               <div>
-                <p className="eyebrow">Período</p>
+                <p className="eyebrow">{ui.periodo}</p>
                 <p className="mt-2 text-ink">
                   <Rich texto={e.periodo} />
                 </p>
@@ -26,7 +30,7 @@ export default function Formacion({ numeral, tono }: { numeral: string; tono: "i
                 </p>
                 {e.promedio && (
                   <>
-                    <p className="eyebrow mt-6">Promedio</p>
+                    <p className="eyebrow mt-6">{ui.promedio}</p>
                     <p className="display mt-1 text-3xl lining-nums">{e.promedio}</p>
                   </>
                 )}
@@ -38,7 +42,7 @@ export default function Formacion({ numeral, tono }: { numeral: string; tono: "i
                     <Rich texto={e.institucion} />
                   </p>
                   <p className="mt-4 max-w-[56ch] text-ink">
-                    <Rich texto={e.detalle} />
+                    <TypeOn text={e.detalle} />
                   </p>
                 </div>
                 {e.logo && (
@@ -53,6 +57,7 @@ export default function Formacion({ numeral, tono }: { numeral: string; tono: "i
               </div>
             </div>
           </article>
+          </TypeBlock>
           </div>
         ))}
       </div>

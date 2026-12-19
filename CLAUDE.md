@@ -12,7 +12,6 @@ El vault de Matías es la memoria persistente de este repo (su ubicación está 
 ## Comandos
 - `npm run dev`. No corras `npm run build` con un `next dev` vivo: se pisan en `.next`.
 - `npm run typecheck`, `npm run lint`, `npm run pendientes` (lista los `[[Completar: …]]` que faltan).
-- `node scripts/escenas.mjs`: regenera las escenas del recorrido (`public/recorrido/*.webp` + `content/recorrido.json`).
 - `node scripts/firma.mjs`: regenera el trazo de la firma (`content/firma.json`) si cambia `site.nombre`.
 - El CV vive en `public/Ana_Aragones_CV.pdf` y se configura en `site.cv` (`content/site.ts`): botón «Curriculum Vitae» en el pie y «Ver CV» en Contacto, los dos abren `components/CurriculumVitae.tsx`. Para actualizarlo, reemplazar el PDF con el mismo nombre.
 
@@ -26,6 +25,8 @@ El vault de Matías es la memoria persistente de este repo (su ubicación está 
 - Entradas por scroll: `data-reveal` + un solo `RevealObserver`; las animaciones de entrada (`g-*`, `fl-*`) viven en `app/globals.css` y siempre tienen estado final visible sin JS y con «reducir movimiento».
 - **El contenido que decide el LCP (la bajada de la portada) nunca espera a una animación decorativa** (la firma, la rúbrica): corre en su propio timeline corto, en paralelo. Antes de alargar o resecuenciar cualquier animación de entrada, medir LCP de nuevo (`perf.cjs`, Playwright + CPU 4×, en `reutilizable/codigo/` o rehacerlo con `PerformanceObserver`).
 - El primer render no depende de `useReducedMotion` ni de `matchMedia` (hidratación): se resuelve con CSS.
-- Navegación con flechas (`SectionStepper.tsx`): de sección en sección, salvo adentro del recorrido (`.world`), donde va estación por estación (`lib/estacionesPuente.ts` conecta con `ScrollWorld.tsx`) para no saltearse ninguna.
+- Navegación con flechas (`SectionStepper.tsx`): de sección en sección. El Recorrido es una sección más (tarjetas con scroll nativo, sin scroll fijado).
+- **Dos idiomas (ES/EN)**: `content/site.ts` (español) y `content/site.en.ts` (inglés, mismo tipo `Site`; solo traduce texto, lo demás lo toma del español). Los componentes leen el contenido con `useSite()` (`components/LanguageProvider.tsx`) y todo rótulo o aria-label sale de `site.ui`. El idioma se guarda en `localStorage`; el botón ES/EN está en el encabezado. Al agregar texto, se escribe en los dos archivos.
+- Tipeo de las tarjetas (`components/TypeOn.tsx`): `TypeBlock` por tarjeta + `TypeOn` por texto; solo opacidad, una vez por tarjeta, texto entero sin JS o con «reducir movimiento».
 - Código con barras invertidas: se escribe con Write/Edit, nunca por heredoc.
 - El repo es público: nada de rutas personales, tokens ni datos de terceros en código o comentarios. El teléfono de Ana no se publica salvo que lo pida.

@@ -16,4 +16,4 @@ Para actualizar el portfolio, basta con describirle el cambio a Claude Code en l
 
 ---
 
-Motor del recorrido: [scroll-world](https://github.com/oso95/scroll-world) (MIT). Tipografías: Cormorant Garamond, Libre Baskerville y Pinyon Script (SIL Open Font License).
+Tipografías: Cormorant Garamond, Libre Baskerville y Pinyon Script (SIL Open Font License).

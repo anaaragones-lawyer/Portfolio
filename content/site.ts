@@ -115,12 +115,8 @@ export const site = {
     pieDetalle: "Estudiante de Abogacía · UBA",
   },
 
-  /* ── Recorrido: escena que avanza con el scroll ──────────────────────────────────────────────────────────────
-     Usa el motor de https://github.com/oso95/scroll-world (MIT, en lib/scroll-world/) en su modo de capas: la cámara
-     se zambulle por un portal de cada escena y la siguiente crece desde ahí; los objetos que flotan se mueven más
-     rápido que el fondo (paralaje). Acá solo va el texto. Los dibujos, los puntos de cámara y el zoom salen de
-     scripts/escenas.mjs, que escribe content/recorrido.json (`node scripts/escenas.mjs` los regenera). Las estaciones
-     deben contar solo lo que figura en el perfil. */
+  /* ── Recorrido: cuatro tarjetas con scroll nativo, de la práctica en la justicia federal a la orientación en Derecho Civil.
+     Las estaciones deben contar solo lo que figura en el perfil. */
   recorrido: {
     titulo: "Mi recorrido",
     intro: "Cuatro estaciones, de la práctica en la justicia federal a mi orientación en Derecho Civil.",
@@ -397,6 +393,45 @@ export const site = {
       "Soy estudiante de Abogacía. Este sitio presenta mi perfil académico y profesional y no constituye asesoramiento jurídico ni oferta de servicios profesionales.",
     privacidad: "Este sitio no utiliza cookies, formularios ni herramientas de seguimiento.",
     volver: "Volver al inicio",
+  },
+
+  /* ── Textos de la interfaz (rótulos, aria-labels, avisos) ────────────────────────────────────────────────────
+     Los componentes no llevan texto propio, tampoco el de accesibilidad: todo sale de acá, en cada idioma. */
+  ui: {
+    saltar: "Saltar al contenido",
+    irInicio: "ir al inicio",
+    navPrincipal: "Principal",
+    navSecciones: "Secciones",
+    abrirMenu: "Abrir el menú",
+    cerrarMenu: "Cerrar el menú",
+    cambiarIdioma: "ES / EN: cambiar idioma a inglés",
+    titulo: "Título",
+    periodo: "Período",
+    promedio: "Promedio",
+    principal: "Orientación principal",
+    articulo: "Artículo",
+    temas: "Temas",
+    pieSecciones: "Secciones",
+    pieContacto: "Contacto",
+    nuevaPestana: "(se abre en una pestaña nueva)",
+    nuevaPestanaCorreo: "(se abre Gmail en una pestaña nueva, con un mensaje ya redactado)",
+    derechos: "Todos los derechos reservados.",
+    de: "de",
+    pendiente: "Dato a completar",
+    copiarCorreo: "Copiar el correo: ",
+    copiado: "Copiado",
+    correoCopiado: "Correo copiado al portapapeles",
+    correoAsunto: "Consulta profesional – portfolio",
+    correoAsuntoContacto: "Consulta desde su portfolio",
+    correoCuerpo: [
+      "Hola Ana,",
+      "",
+      "La contacto luego de ver su portfolio. Me interesa conversar sobre [una propuesta laboral / una consulta / un proyecto] vinculado a Derecho Civil.",
+      "",
+      "Quedo atenta a su respuesta para coordinar una llamada o una reunión breve.",
+      "",
+      "Saludos cordiales,",
+    ],
   },
 };
 

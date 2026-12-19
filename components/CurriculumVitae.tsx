@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Download, FileText, X } from "lucide-react";
-import { site } from "@/content/site";
+import { useSite } from "./LanguageProvider";
 import { withBasePath } from "@/lib/basePath";
 import Rich from "./Rich";
 
@@ -18,7 +18,7 @@ import Rich from "./Rich";
    La vista previa (el <iframe>) recién se carga al abrirse: un PDF embebido pesa y no es parte de la primera pantalla.
    Algunos navegadores del celular no muestran un PDF embebido; para ellos queda el botón de descarga. */
 export default function CurriculumVitae({ className, children }: { className?: string; children: React.ReactNode }) {
-  const { cv, nombre } = site;
+  const { cv, nombre, ui } = useSite();
   const [montado, setMontado] = useState(false);
   const [abierto, setAbierto] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -91,7 +91,7 @@ export default function CurriculumVitae({ className, children }: { className?: s
             abierto && (
               <iframe
                 src={`${withBasePath(cv.archivo)}#view=FitH`}
-                title={`${cv.titulo} de ${nombre}`}
+                title={`${cv.titulo} ${ui.de} ${nombre}`}
                 className="block h-full w-full border border-navy/30 bg-white shadow-[0_14px_28px_-18px_rgb(var(--c-navy)/0.55)]"
               />
             )

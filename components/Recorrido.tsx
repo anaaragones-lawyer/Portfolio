@@ -1,69 +1,53 @@
-import { site } from "@/content/site";
-import geometria from "@/content/recorrido.json";
-import { withBasePath } from "@/lib/basePath";
-import ScrollWorld, { type Escena, type Portal } from "./ScrollWorld";
+"use client";
 
-/* Recorrido: una escena que avanza con el scroll (motor scroll-world, modo de capas). Es un interludio entre la
-   Presentación y la Formación, sin número de título: no está en el menú. El texto de cada estación sale de
-   content/site.ts; los dibujos, los puntos de cámara y el zoom, de content/recorrido.json (lo escribe
-   scripts/escenas.mjs). El texto también se escribe en el servidor como lista: se ve sin JavaScript y los lectores de
-   pantalla lo leen una sola vez (el motor oculta su copia con aria-hidden). */
-const pct = (v: number[], p: number[]): [number, number] => [Math.round(((p[0] - v[0]) / v[2]) * 100), Math.round(((p[1] - v[1]) / v[3]) * 100)];
+import { useSite } from "./LanguageProvider";
+import Fleuron from "./Ornament";
+import TypeOn, { TypeBlock, duracionTipeo } from "./TypeOn";
+import { reveal } from "@/lib/util";
 
+/* Recorrido: cuatro estaciones como tarjetas, de la práctica en la justicia federal a la orientación en Derecho Civil.
+   Es un interludio entre la Presentación y la Formación, sin número de título: no está en el menú. El scroll es el del
+   navegador (nada se fija ni se mueve con la rueda). Al llegar a cada tarjeta, su título y su texto se escriben una sola
+   vez (TypeOn.tsx). El texto de cada estación sale de content/site.ts y content/site.en.ts. */
 export default function Recorrido() {
-  const r = site.recorrido;
-  const escenas: Escena[] = r.estaciones.map((e, i) => {
-    const g = geometria[i];
-    // scrub-engine.js asigna estas rutas directo a img.src: a diferencia de next/image, no pasan por
-    // ningún loader que anteponga basePath, así que hay que hacerlo acá.
-    const imagenes = withBasePath(g.imagenes);
-    const base = `${imagenes}-base.webp`;
-    const baseM = `${imagenes}-base-m.webp`;
-    return {
-      id: e.id,
-      label: e.etiqueta,
-      eyebrow: e.eyebrow,
-      title: e.titulo,
-      body: e.cuerpo,
-      tags: e.etiquetas,
-      still: base,
-      stillMobile: baseM,
-      base,
-      baseMobile: baseM,
-      float: `${imagenes}-float.webp`,
-      floatMobile: `${imagenes}-float-m.webp`,
-      depth: g.depth,
-      view: g.view as Escena["view"],
-      viewMobile: g.viewMovil as Escena["viewMobile"],
-      focusPt: g.focusPt as [number, number],
-      focus: pct(g.view, g.focusPt),
-      focusMobile: pct(g.viewMovil, g.focusPt),
-      zoom: g.zoom,
-      scroll: 1,
-      linger: 0.15,
-    };
-  });
-  // Cada portal es un punto de la escena que sale: por ahí entra la cámara y de ahí crece la siguiente
-  const portales: Portal[] = geometria.slice(0, -1).map((g) => ({ kind: "dive", at: g.portal as [number, number] }));
+  const { recorrido: r } = useSite();
 
   return (
-    <section id="recorrido" aria-labelledby="recorrido-titulo" className="world">
-      <div className="world__fallback mx-auto max-w-[1120px] px-6 py-16 md:px-12 md:py-24">
-        <h2 id="recorrido-titulo" className="display text-3xl md:text-5xl">
-          {r.titulo}
-        </h2>
-        <p className="mt-4 max-w-[56ch] font-display text-xl font-medium italic text-ink-soft">{r.intro}</p>
-        <ol className="mt-12 space-y-8">
-          {r.estaciones.map((e) => (
-            <li key={e.id}>
-              <p className="eyebrow">{e.eyebrow}</p>
-              <h3 className="display mt-2 text-2xl">{e.titulo}</h3>
-              <p className="mt-2 max-w-[62ch] text-ink">{e.cuerpo}</p>
+    <section id="recorrido" aria-labelledby="recorrido-titulo" className="bg-ivory">
+      <div className="mx-auto max-w-[1120px] px-6 py-16 md:px-12 md:py-24">
+        <header {...reveal()} className="mb-12 md:mb-16">
+          <h2 id="recorrido-titulo" className="display text-3xl md:text-5xl">
+            {r.titulo}
+          </h2>
+          <Fleuron className="mt-6 h-4 w-40 text-burgundy" />
+          <p className="mt-6 max-w-[56ch] font-display text-xl font-medium italic text-ink-soft">{r.intro}</p>
+        </header>
+
+        <ol className="grid gap-6 md:grid-cols-2 md:gap-8">
+          {r.estaciones.map((e, i) => (
+            <li key={e.id} {...reveal(i % 2)}>
+              <TypeBlock className="h-full">
+                <article className="plate plate-hover flex h-full flex-col p-6 md:p-8">
+                  <p className="eyebrow">{e.eyebrow}</p>
+                  <h3 className="display mt-3 text-3xl">
+                    <TypeOn text={e.titulo} />
+                  </h3>
+                  <p className="mt-4 max-w-[46ch] text-ink">
+                    <TypeOn text={e.cuerpo} delay={duracionTipeo(e.titulo)} />
+                  </p>
+                  <ul className="mt-6 flex flex-wrap gap-2">
+                    {e.etiquetas.map((t) => (
+                      <li key={t} className="chip border border-navy/30 px-3 py-1 text-xs uppercase tracking-[0.12em] text-ink-muted">
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              </TypeBlock>
             </li>
           ))}
         </ol>
       </div>
-      <ScrollWorld escenas={escenas} portales={portales} />
     </section>
   );
 }

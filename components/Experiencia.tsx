@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
-import { site } from "@/content/site";
+import { useSite } from "./LanguageProvider";
+import TypeOn, { TypeBlock } from "./TypeOn";
 import Section from "./Section";
 import Rich from "./Rich";
 import { reveal } from "@/lib/util";
@@ -8,7 +11,7 @@ import { reveal } from "@/lib/util";
    antigua. El rótulo de ámbito (judicial o privado) repite el corte que hace Ana en su perfil. Cada tramo de la línea se
    traza hacia abajo y el rombo se estampa cuando su entrada llega a la pantalla (g-line-y y g-stamp). */
 export default function Experiencia({ numeral, tono }: { numeral: string; tono: "ivory" | "parchment" }) {
-  const x = site.experiencia;
+  const { experiencia: x, ui } = useSite();
   return (
     <Section id="experiencia" numeral={numeral} titulo={x.titulo} intro={x.intro} tono={tono}>
       <ol className="ml-1.5 md:ml-3">
@@ -16,6 +19,7 @@ export default function Experiencia({ numeral, tono }: { numeral: string; tono: 
           <li key={`${e.organizacion}-${e.periodo}`} {...reveal()} className="relative pb-12 pl-8 last:pb-0 md:pl-12">
             <span aria-hidden="true" className="g-line-y absolute bottom-0 left-0 top-0 w-px bg-navy/30" />
             <span aria-hidden="true" className="g-stamp absolute -left-[5px] top-2 h-[9px] w-[9px] rotate-45 bg-burgundy" />
+            <TypeBlock>
             <article className="plate plate-hover p-6 md:p-8">
               <div className="flex items-start justify-between gap-6">
                 <div className="min-w-0">
@@ -45,7 +49,7 @@ export default function Experiencia({ numeral, tono }: { numeral: string; tono: 
                 )}
               </div>
               <p className="mt-4 max-w-[62ch] text-ink">
-                <Rich texto={e.descripcion} />
+                <TypeOn text={e.descripcion} />
               </p>
               {e.funciones.length > 0 && (
                 <ul className="diamond-list mt-4 max-w-[62ch] space-y-2 text-ink">
@@ -59,7 +63,7 @@ export default function Experiencia({ numeral, tono }: { numeral: string; tono: 
                 </ul>
               )}
               {e.etiquetas.length > 0 && (
-                <ul className="mt-6 flex flex-wrap gap-2" aria-label="Temas">
+                <ul className="mt-6 flex flex-wrap gap-2" aria-label={ui.temas}>
                   {e.etiquetas.map((t) => (
                     <li key={t} className="chip border border-navy/30 px-3 py-1 text-xs uppercase tracking-[0.12em] text-ink-muted">
                       <span className="uline">
@@ -70,6 +74,7 @@ export default function Experiencia({ numeral, tono }: { numeral: string; tono: 
                 </ul>
               )}
             </article>
+            </TypeBlock>
           </li>
         ))}
       </ol>

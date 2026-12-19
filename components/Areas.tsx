@@ -1,7 +1,9 @@
+"use client";
+
 import type { CSSProperties } from "react";
-import { site } from "@/content/site";
+import { useSite } from "./LanguageProvider";
+import TypeOn, { TypeBlock } from "./TypeOn";
 import Section from "./Section";
-import Rich from "./Rich";
 import { reveal, romano } from "@/lib/util";
 
 /* Título III. Se presenta como el índice de un libro: numeral, nombre, puntos guía y la cita del código. Debajo del nombre
@@ -9,7 +11,7 @@ import { reveal, romano } from "@/lib/util";
    ocultan y la cita baja a su propia línea. Al entrar, el filete superior se traza, el numeral se estampa y los puntos
    guía se extienden hacia la cita; con el mouse, la fila se tiñe de borgoña. */
 export default function Areas({ numeral, tono }: { numeral: string; tono: "ivory" | "parchment" }) {
-  const a = site.areas;
+  const { areas: a, ui } = useSite();
   return (
     <Section id="areas" numeral={numeral} titulo={a.titulo} intro={a.intro} tono={tono}>
       <hr {...reveal()} className="rule-double g-draw-x" />
@@ -23,8 +25,8 @@ export default function Areas({ numeral, tono }: { numeral: string; tono: "ivory
             <span className="display hov-num g-stamp text-3xl text-burgundy md:text-5xl" aria-hidden="true">
               {romano(i + 1)}.
             </span>
-            <div>
-              {it.principal && <p className="eyebrow mb-2">Orientación principal</p>}
+            <TypeBlock>
+              {it.principal && <p className="eyebrow mb-2">{ui.principal}</p>}
               <div className="flex flex-col md:flex-row md:items-end md:gap-4">
                 <h3 className={`display ${it.principal ? "text-3xl md:text-5xl" : "text-3xl"}`}>
                   <span className="uline">{it.nombre}</span>
@@ -37,9 +39,9 @@ export default function Areas({ numeral, tono }: { numeral: string; tono: "ivory
                 <span className="hov-ref mt-1 text-xs uppercase tracking-[0.18em] text-ink-muted md:mb-1 md:mt-0">{it.referencia}</span>
               </div>
               <p className="mt-4 max-w-[62ch] text-ink">
-                <Rich texto={it.descripcion} />
+                <TypeOn text={it.descripcion} />
               </p>
-            </div>
+            </TypeBlock>
           </li>
         ))}
       </ol>

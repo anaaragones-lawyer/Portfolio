@@ -1,4 +1,7 @@
+"use client";
+
 import type { ReactNode } from "react";
+import { useSite } from "./LanguageProvider";
 import Fleuron from "./Ornament";
 import { reveal } from "@/lib/util";
 
@@ -20,11 +23,14 @@ export default function Section({
   tono?: "ivory" | "parchment";
   children: ReactNode;
 }) {
+  const { ui } = useSite();
   return (
     <section id={id} aria-labelledby={`${id}-titulo`} className={tono === "parchment" ? "bg-parchment" : "bg-ivory"}>
       <div className="mx-auto max-w-[1120px] px-6 py-16 md:px-12 md:py-24">
         <header {...reveal()} className="mb-12 md:mb-16">
-          <p className="eyebrow">Título {numeral}</p>
+          <p className="eyebrow">
+            {ui.titulo} {numeral}
+          </p>
           <h2 id={`${id}-titulo`} className="display mt-3 text-3xl md:text-5xl">
             {titulo}
           </h2>

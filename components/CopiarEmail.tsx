@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import type { ReactNode } from "react";
+import { useSite } from "./LanguageProvider";
 
 /* Copia el correo al portapapeles con un clic (o Enter/Espacio: es un <button>, no un enlace). No todo el que entra
    al portfolio tiene un cliente de correo configurado en ese dispositivo, así que lo más útil es dejar el dato listo
@@ -19,6 +20,7 @@ import type { ReactNode } from "react";
    (WCAG 2.5.3, el control por voz dice lo que lee en pantalla). En cambio, un <span> con sr-only se SUMA al
    contenido: el texto visible queda adentro del nombre accesible sin tener que repetirlo a mano. */
 export default function CopiarEmail({ email, children, className }: { email: string; children: ReactNode; className?: string }) {
+  const { ui } = useSite();
   const [copiado, setCopiado] = useState(false);
   const volverRef = useRef<ReturnType<typeof setTimeout>>();
 
@@ -37,14 +39,14 @@ export default function CopiarEmail({ email, children, className }: { email: str
   return (
     <span className="relative inline-block">
       <button type="button" onClick={alHacerClic} className={`text-left ${className ?? ""}`}>
-        <span className="sr-only">Copiar el correo: </span>
+        <span className="sr-only">{ui.copiarCorreo}</span>
         {children}
       </button>
       <span aria-hidden="true" className={`copiado-aviso${copiado ? " is-on" : ""}`}>
-        Copiado
+        {ui.copiado}
       </span>
       <span role="status" aria-live="polite" className="sr-only">
-        {copiado ? "Correo copiado al portapapeles" : ""}
+        {copiado ? ui.correoCopiado : ""}
       </span>
     </span>
   );

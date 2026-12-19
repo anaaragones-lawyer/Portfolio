@@ -1,4 +1,7 @@
+"use client";
+
 import type { ReactNode } from "react";
+import { useSite } from "./LanguageProvider";
 
 /* Datos pendientes. En content/site.ts lo que falta se escribe [[Completar: lo que falta]]; acá se dibuja como un
    recuadro punteado para que no pase por dato real. Al reemplazar el texto sin los corchetes dobles, vuelve a ser
@@ -15,6 +18,7 @@ export function sinMarcas(texto: string): string {
 }
 
 export default function Rich({ texto }: { texto: string }) {
+  const { ui } = useSite();
   const partes: ReactNode[] = [];
   const re = new RegExp(PENDIENTE.source, "g");
   let ultimo = 0;
@@ -22,7 +26,7 @@ export default function Rich({ texto }: { texto: string }) {
   while ((m = re.exec(texto))) {
     if (m.index > ultimo) partes.push(texto.slice(ultimo, m.index));
     partes.push(
-      <mark key={m.index} className="pendiente" title="Dato a completar">
+      <mark key={m.index} className="pendiente" title={ui.pendiente}>
         {m[1]}
       </mark>,
     );

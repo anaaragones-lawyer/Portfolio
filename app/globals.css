@@ -709,148 +709,20 @@ html.intro.intro-x .seal-intro {
 }
 
 /* ───────────────────────────────────────────────────────────────────────────────────────────────────────────────
-   RECORRIDO: motor de https://github.com/oso95/scroll-world (MIT) con el tema clásico del sitio. El motor se
-   configura con variables --sw-* y trae su propio CSS; acá se le pone la paleta, las dos familias del sitio y la
-   forma de los controles (rombos, filetes finos, esquinas de 2 px).
+   TIPEO de las tarjetas de información (components/TypeOn.tsx). Cada letra ya ocupa su lugar final: solo pasa de
+   transparente a opaca, escalonada con transition-delay (inline). Sin JS, con el respaldo de 3 s (reveal-all) o con
+   "reducir movimiento", el texto se ve entero y sin transición.
    ─────────────────────────────────────────────────────────────────────────────────────────────────────────────── */
-.world {
-  position: relative;
-  background: rgb(var(--c-ivory));
+.tw-char {
+  transition: opacity 120ms linear;
 }
-.world .world__mount.sw-root {
-  --sw-bg: rgb(var(--c-ivory));
-  --sw-ink: rgb(var(--c-navy));
-  --sw-ink-soft: rgb(var(--c-ink-soft));
-  --sw-accent: rgb(var(--c-burgundy));
-  --sw-font-display: var(--font-display), Garamond, Georgia, serif;
-  --sw-font-body: var(--font-body), Baskerville, Georgia, serif;
-}
-/* Alto reservado desde el servidor: el pin (1 pantalla) más las 4 escenas (1 pantalla cada una). Así, cuando el motor se
-   monta (recién al acercarse la sección), nada se corre. El motor fija después el alto exacto en px. */
-.js .world {
-  min-height: calc(100vh * 5);
-}
-/* Con JavaScript la lista de respaldo queda solo para lectores de pantalla; sin JavaScript se ve entera */
-.js .world .world__fallback {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-/* Resplandor detrás del objeto (el dibujo es transparente): a la derecha en escritorio, arriba en celular */
-.world .sw-sky {
-  background: radial-gradient(46% 64% at 66% 52%, #fffdf8 0%, rgb(var(--c-ivory) / 0) 74%), rgb(var(--c-ivory));
-}
-@media (max-width: 860px) {
-  .world .sw-sky {
-    background: radial-gradient(78% 36% at 50% 27%, #fffdf8 0%, rgb(var(--c-ivory) / 0) 74%), rgb(var(--c-ivory));
-  }
-}
-/* Placa de papel detrás del texto: el motor lo dibuja sobre el dibujo de la escena, que en un punto cualquiera del
-   scroll puede quedar claro u oscuro. En vez de depender solo del degradé del motor (que se apaga a los 58vw), el
-   texto va sobre su propia placa, como el resto del sitio: así se lee igual en cualquier cuadro. */
-.world .sw-copy {
-  background: rgb(var(--c-paper) / 0.96);
-  outline: 1px solid rgb(var(--c-navy) / 0.14);
-  outline-offset: -8px;
-  border: 1px solid rgb(var(--c-navy) / 0.22);
-  padding: 32px 36px 36px;
-  box-shadow: 0 24px 48px -28px rgb(var(--c-navy) / 0.45);
-}
-/* Centrado vertical real (no el "top:50%; margin-top:-6vh" fijo del motor, pensado para un alto parejo): con la
-   placa de papel, el período más largo (la estación "Práctica", con tres etiquetas) pasaba su borde de arriba más
-   abajo que las demás y se veía "caída". No se puede centrar con "transform: translateY(-50%)": el motor mueve esta
-   misma placa con un `transform` puesto por JS en cada cuadro del scroll (un leve parallax), y un estilo inline
-   siempre gana sobre una regla de hoja de estilos, así que pisaría cualquier transform de acá. "top:0; bottom:0;
-   margin-top/bottom:auto" sí funciona sin usar transform: centra una caja de alto propio (no un alto fijo) dentro
-   del espacio disponible, sin estirarla a toda la pantalla (eso pasaría con display:flex en el propio .sw-copy, que
-   ya se probó y se descartó: la placa terminaba ocupando el alto entero del escenario). Solo en escritorio: en el
-   celular el motor ancla la placa abajo, pegada al borde inferior, y eso se mantiene. */
-@media (min-width: 861px) {
-  .world .sw-copy {
-    top: 0;
-    bottom: 0;
-    margin-top: auto;
-    margin-bottom: auto;
-    height: fit-content;
-  }
-}
-.world .sw-copy__num {
-  font-family: var(--font-display), Garamond, Georgia, serif;
-  font-style: italic;
-  font-size: 1.0625rem;
-  letter-spacing: 0.12em;
-  color: rgb(var(--c-ink-muted));
-}
-.world .sw-copy__eyebrow {
-  font-weight: 600;
-  font-size: 0.8125rem;
-  letter-spacing: 0.22em;
-}
-.world .sw-copy__title {
-  font-weight: 700;
-  letter-spacing: -0.008em;
-  line-height: 1.08;
-  color: rgb(var(--c-navy));
-  font-size: clamp(2.25rem, 4.4vw, 3.75rem);
-}
-.world .sw-copy__body {
-  font-size: 1.125rem;
-  line-height: 1.7;
-  color: rgb(var(--c-ink));
-  max-width: 42ch;
-}
-.world .sw-copy__tags li {
-  border-radius: 2px;
-  font-weight: 600;
-  font-size: 0.8125rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgb(var(--c-ink-soft));
-  border-color: rgb(var(--c-navy) / 0.35);
-}
-.world .sw-route::before {
-  width: 1px;
-  opacity: 0.35;
-}
-.world .sw-route__dot i {
-  border-radius: 0;
-  transform: rotate(45deg);
-}
-.world .sw-route__dot:hover i {
-  transform: rotate(45deg) scale(1.25);
-}
-.world .sw-route__dot.is-active i {
-  transform: rotate(45deg) scale(1.45);
-}
-/* La etiqueta de la estación activa no se queda fija sobre el dibujo: aparece solo al pasar el mouse o con el foco */
-.world .sw-route__dot.is-active .sw-route__label {
+.js:not(.reveal-all) [data-typeblock]:not(.is-typed) .tw-char {
   opacity: 0;
 }
-.world .sw-route__dot:hover .sw-route__label,
-.world .sw-route__dot:focus-visible .sw-route__label {
-  opacity: 1;
-}
-.world .sw-route__label {
-  font-family: var(--font-body), Georgia, serif;
-  font-size: 0.7rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  border-radius: 2px;
-}
-@media (max-width: 860px) {
-  .world .sw-copy {
-    padding: 22px 22px 26px;
-    outline-offset: -6px;
-  }
-  .world .sw-copy__title {
-    font-size: clamp(1.875rem, 7.4vw, 2.5rem);
-  }
-  .world .sw-copy__body {
-    font-size: 1rem;
-    line-height: 1.6;
+@media (prefers-reduced-motion: reduce) {
+  .js [data-typeblock] .tw-char {
+    opacity: 1 !important;
+    transition: none;
   }
 }
 

@@ -1,5 +1,7 @@
+"use client";
+
 import type { CSSProperties } from "react";
-import { site } from "@/content/site";
+import { useSite } from "./LanguageProvider";
 import firma from "@/content/firma.json";
 
 const d = (n: number) => ({ "--d": n }) as CSSProperties;
@@ -23,7 +25,7 @@ const RUBRICA_VB = `0 0 ${Math.round(ANCHO_EM * 100)} 40`;
    animación. Sin "reducir movimiento", sin JavaScript o impreso, la firma se ve entera y sólida desde el primer
    cuadro (ver .firma-palabra en globals.css). */
 export default function Hero() {
-  const { portada, nombre } = site;
+  const { portada, nombre } = useSite();
 
   return (
     <section id="inicio" aria-labelledby="inicio-titulo" className="bg-ivory px-4 pb-16 pt-24 sm:px-6 md:px-12 md:pb-24 md:pt-32">
