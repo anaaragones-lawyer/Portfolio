@@ -20,6 +20,7 @@
   --c-burgundy: 110 31 49; /* #6E1F31 */
   --c-burgundy-deep: 88 24 39; /* #581827 */
 
+  --fondo: var(--c-ivory); /* color de lo que hay detrás del texto: lo cambian .bg-parchment y .plate (ver LA TINTA) */
   --rule: rgb(var(--c-navy) / 0.22);
   --rule-strong: rgb(var(--c-navy) / 0.45);
   --t: 220ms; /* transiciones de interacción: 150–250 ms */
@@ -155,6 +156,7 @@ section[id] {
 
   /* Placa: recuadro con doble marco (el exterior de 1 px y otro interior, como un diploma) */
   .plate {
+    --fondo: var(--c-paper);
     position: relative;
     background: rgb(var(--c-paper));
     border: 1px solid var(--rule-strong);
@@ -389,6 +391,7 @@ section[id] {
   transition-delay: calc(var(--d, 0) * 90ms);
 }
 .js [data-reveal].is-in,
+.js [data-reveal].is-near,
 .reveal-all [data-reveal] {
   opacity: 1;
   transform: none;
@@ -709,20 +712,54 @@ html.intro.intro-x .seal-intro {
 }
 
 /* ───────────────────────────────────────────────────────────────────────────────────────────────────────────────
-   TIPEO de las tarjetas de información (components/TypeOn.tsx). Cada letra ya ocupa su lugar final: solo pasa de
-   transparente a opaca, escalonada con transition-delay (inline). Sin JS, con el respaldo de 3 s (reveal-all) o con
-   "reducir movimiento", el texto se ve entero y sin transición.
+   LA TINTA de las tarjetas (components/Tinta.tsx). El gesto de la firma de la portada: un borde suave, inclinado como
+   la letra (102°), recorre el texto y lo deja entintado. El texto está desde el primer cuadro, tenue como un borrador a
+   lápiz, así que al scrollear nunca queda un hueco.
+   Cómo: un velo del color del fondo (--fondo) deja ver el texto a medias y se corre hacia la derecha hasta salir. Se
+   mueve solo con transform: lo resuelve la placa de video y el texto no se vuelve a dibujar en cada cuadro. Al terminar
+   el velo deja de existir (visibility).
+   Texto y velo comparten la celda de una grilla y solo se recorta el velo: con position u overflow en el texto, Windows
+   lo dibuja con otro suavizado, más fino que el resto de la tarjeta.
+   Sin JS, con el respaldo de 3 s (reveal-all), impreso, con contraste alto o con "reducir movimiento" no hay velo.
    ─────────────────────────────────────────────────────────────────────────────────────────────────────────────── */
-.tw-char {
-  transition: opacity 120ms linear;
+.bg-parchment {
+  --fondo: var(--c-parchment);
 }
-.js:not(.reveal-all) [data-typeblock]:not(.is-typed) .tw-char {
-  opacity: 0;
+.tinta {
+  --espera: calc(var(--d, 0) * 90ms + var(--orden, 0) * 140ms);
+  display: grid;
 }
-@media (prefers-reduced-motion: reduce) {
-  .js [data-typeblock] .tw-char {
-    opacity: 1 !important;
-    transition: none;
+.tinta > * {
+  grid-area: 1 / 1;
+}
+.velo {
+  display: none;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .js:not(.reveal-all) .velo {
+    display: grid;
+    margin: 0 -4px; /* aire para el borde de las itálicas */
+    overflow: hidden;
+    pointer-events: none;
+    transition: visibility 0s calc(var(--espera) + 800ms);
+  }
+  .js:not(.reveal-all) .velo::before {
+    content: "";
+    width: 170%;
+    background: linear-gradient(102deg, rgb(var(--fondo) / 0) 6%, rgb(var(--fondo) / 0.6) 36%);
+    transform: translateX(-36%);
+    transition: transform 800ms cubic-bezier(0.45, 0.05, 0.35, 1) var(--espera);
+  }
+  .js:not(.reveal-all) .is-in > .velo {
+    visibility: hidden;
+  }
+  .js:not(.reveal-all) .is-in > .velo::before {
+    transform: translateX(62%);
+  }
+}
+@media (forced-colors: active) {
+  .js:not(.reveal-all) .velo {
+    display: none;
   }
 }
 

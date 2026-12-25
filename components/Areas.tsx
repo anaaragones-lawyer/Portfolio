@@ -2,7 +2,7 @@
 
 import type { CSSProperties } from "react";
 import { useSite } from "./LanguageProvider";
-import TypeOn, { TypeBlock } from "./TypeOn";
+import Tinta from "./Tinta";
 import Section from "./Section";
 import { reveal, romano } from "@/lib/util";
 
@@ -19,13 +19,13 @@ export default function Areas({ numeral, tono }: { numeral: string; tono: "ivory
         {a.items.map((it, i) => (
           <li
             key={i}
-            {...reveal(i)}
+            {...reveal(i, "tarjeta")}
             className="hov grid grid-cols-[40px_minmax(0,1fr)] gap-x-4 border-b border-navy/20 py-8 md:grid-cols-[64px_minmax(0,1fr)] md:gap-x-6"
           >
             <span className="display hov-num g-stamp text-3xl text-burgundy md:text-5xl" aria-hidden="true">
               {romano(i + 1)}.
             </span>
-            <TypeBlock>
+            <div>
               {it.principal && <p className="eyebrow mb-2">{ui.principal}</p>}
               <div className="flex flex-col md:flex-row md:items-end md:gap-4">
                 <h3 className={`display ${it.principal ? "text-3xl md:text-5xl" : "text-3xl"}`}>
@@ -39,9 +39,9 @@ export default function Areas({ numeral, tono }: { numeral: string; tono: "ivory
                 <span className="hov-ref mt-1 text-xs uppercase tracking-[0.18em] text-ink-muted md:mb-1 md:mt-0">{it.referencia}</span>
               </div>
               <p className="mt-4 max-w-[62ch] text-ink">
-                <TypeOn text={it.descripcion} />
+                <Tinta texto={it.descripcion} />
               </p>
-            </TypeBlock>
+            </div>
           </li>
         ))}
       </ol>

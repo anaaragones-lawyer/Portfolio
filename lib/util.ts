@@ -20,7 +20,8 @@ export function romano(n: number): string {
   return salida;
 }
 
-/** Atributos de entrada al hacer scroll (ver RevealObserver). `orden` escalona los elementos de un mismo bloque. */
-export function reveal(orden = 0) {
-  return { "data-reveal": "", style: { "--d": orden } as CSSProperties };
+/** Atributos de entrada al hacer scroll (ver RevealObserver). `orden` escalona los elementos de un mismo bloque.
+    "tarjeta" es para las que llevan un texto que se entinta: se revelan antes de asomar, así no dejan un hueco. */
+export function reveal(orden = 0, tipo: "" | "tarjeta" = "") {
+  return { "data-reveal": tipo, style: { "--d": orden } as CSSProperties };
 }

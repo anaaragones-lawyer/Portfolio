@@ -1,7 +1,7 @@
 "use client";
 
 import { useSite } from "./LanguageProvider";
-import TypeOn, { TypeBlock } from "./TypeOn";
+import Tinta from "./Tinta";
 import Section from "./Section";
 import { reveal } from "@/lib/util";
 
@@ -18,28 +18,28 @@ export default function Habilidades({ numeral, tono }: { numeral: string; tono: 
     <Section id="habilidades" numeral={numeral} titulo={h.titulo} intro={h.intro} tono={tono}>
       <ul className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
         {h.items.map((it, i) => (
-          <li key={i} {...reveal(i % 3)} className="hov hab">
-            <TypeBlock>
-            <article>
-              <header>
-                <p className="eyebrow">
-                  {ui.articulo} {i + 1}
+          <li key={i} {...reveal(i % 3, "tarjeta")} className="hov hab">
+            <div>
+              <article>
+                <header>
+                  <p className="eyebrow">
+                    {ui.articulo} {i + 1}
+                  </p>
+                  <h3 className="display mt-2 text-2xl">{it.nombre}</h3>
+                </header>
+                <hr className="rule-double g-draw-x mt-4" />
+                <p className="mt-4 italic text-ink-muted">
+                  <Tinta texto={it.descripcion} />
                 </p>
-                <h3 className="display mt-2 text-2xl">{it.nombre}</h3>
-              </header>
-              <hr className="rule-double g-draw-x mt-4" />
-              <p className="mt-4 italic text-ink-muted">
-                <TypeOn text={it.descripcion} />
-              </p>
-              <ul className="diamond-list mt-4 space-y-2 text-ink">
-                {it.items.map((s, k) => (
-                  <li key={k}>
-                    <span className="uline">{s}</span>
-                  </li>
-                ))}
-              </ul>
-            </article>
-            </TypeBlock>
+                <ul className="diamond-list mt-4 space-y-2 text-ink">
+                  {it.items.map((s, k) => (
+                    <li key={k}>
+                      <span className="uline">{s}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            </div>
           </li>
         ))}
       </ul>

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useSite } from "./LanguageProvider";
-import TypeOn, { TypeBlock } from "./TypeOn";
+import Tinta from "./Tinta";
 import Section from "./Section";
 import Rich from "./Rich";
 import { reveal } from "@/lib/util";
@@ -16,10 +16,9 @@ export default function Experiencia({ numeral, tono }: { numeral: string; tono: 
     <Section id="experiencia" numeral={numeral} titulo={x.titulo} intro={x.intro} tono={tono}>
       <ol className="ml-1.5 md:ml-3">
         {x.items.map((e, i) => (
-          <li key={i} {...reveal()} className="relative pb-12 pl-8 last:pb-0 md:pl-12">
+          <li key={i} {...reveal(0, "tarjeta")} className="relative pb-12 pl-8 last:pb-0 md:pl-12">
             <span aria-hidden="true" className="g-line-y absolute bottom-0 left-0 top-0 w-px bg-navy/30" />
             <span aria-hidden="true" className="g-stamp absolute -left-[5px] top-2 h-[9px] w-[9px] rotate-45 bg-burgundy" />
-            <TypeBlock>
             <article className="plate plate-hover p-6 md:p-8">
               <div className="flex items-start justify-between gap-6">
                 <div className="min-w-0">
@@ -49,7 +48,7 @@ export default function Experiencia({ numeral, tono }: { numeral: string; tono: 
                 )}
               </div>
               <p className="mt-4 max-w-[62ch] text-ink">
-                <TypeOn text={e.descripcion} />
+                <Tinta texto={e.descripcion} />
               </p>
               {e.funciones.length > 0 && (
                 <ul className="diamond-list mt-4 max-w-[62ch] space-y-2 text-ink">
@@ -74,7 +73,6 @@ export default function Experiencia({ numeral, tono }: { numeral: string; tono: 
                 </ul>
               )}
             </article>
-            </TypeBlock>
           </li>
         ))}
       </ol>
