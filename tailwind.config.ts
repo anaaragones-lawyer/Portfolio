@@ -19,8 +19,6 @@ const config: Config = {
       "3xl": ["2rem", { lineHeight: "1.2" }],
       "5xl": ["3rem", { lineHeight: "1.05" }],
       "6xl": ["4rem", { lineHeight: "1" }],
-      /* Solo para la firma de la portada: la letra inglesa es de ojo chico y necesita más cuerpo */
-      "7xl": ["5rem", { lineHeight: "1.05" }],
     },
     /* Dos radios: 2 px (placas, recuadros) y círculo/píldora (botones y sellos) */
     borderRadius: { none: "0", DEFAULT: "2px", full: "9999px" },
@@ -41,7 +39,6 @@ const config: Config = {
       fontFamily: {
         display: ["var(--font-display)", "Garamond", "Georgia", "serif"],
         body: ["var(--font-body)", "Baskerville", "Georgia", "serif"],
-        script: ["var(--font-script)", "Snell Roundhand", "cursive"],
       },
       transitionTimingFunction: { classic: "cubic-bezier(0.22, 1, 0.36, 1)" },
     },

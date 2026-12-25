@@ -1,14 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Libre_Baskerville, Pinyon_Script } from "next/font/google";
+import { Cormorant_Garamond, Libre_Baskerville } from "next/font/google";
 import { site } from "@/content/site";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 /* Dos familias de texto, las dos con licencia libre (SIL OFL) y servidas desde el propio sitio por next/font (el visitante no
-   le pide nada a Google): Cormorant Garamond para títulos y Libre Baskerville para el texto. */
+   le pide nada a Google): Cormorant Garamond para títulos y Libre Baskerville para el texto. Solo los pesos que se usan: Next
+   precarga cada familia que figura acá, la use o no la página. La letra de la firma (Pinyon Script) no va: es un dibujo. */
 const display = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["500", "600"],
   style: ["normal", "italic"],
   variable: "--font-display",
   display: "swap",
@@ -18,14 +19,6 @@ const body = Libre_Baskerville({
   weight: ["400", "700"],
   style: ["normal", "italic"],
   variable: "--font-body",
-  display: "swap",
-});
-
-/* La firma de la portada: una letra inglesa de grabado, solo para el nombre (la única excepción a las dos familias) */
-const script = Pinyon_Script({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-script",
   display: "swap",
 });
 
@@ -61,7 +54,7 @@ const BOOT = `try{var d=document.documentElement,c=d.classList;c.add("js");if(${
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang={site.lang} className={`${display.variable} ${body.variable} ${script.variable}`} suppressHydrationWarning>
+    <html lang={site.lang} className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: BOOT }} />
       </head>
