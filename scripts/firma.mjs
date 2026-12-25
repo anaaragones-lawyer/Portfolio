@@ -34,14 +34,29 @@ const height = medida.y2 - medida.y1 + margen * 2;
 // ubicar la rúbrica sin chocar con la cola de la "g".
 const baseDesdeAbajo = (medida.y2 + margen) / FONT_SIZE;
 
+/* El archivo guarda todo en centésimas enteras y con cada punto relativo al anterior: queda en la mitad de los bytes
+   comprimidos, y el trazo viaja dos veces (en el HTML y en el JavaScript). Con enteros, restar no pierde nada. */
+const centesimas = (n) => Math.round(Number(n) * 100);
+function relativo(d) {
+  if (/[^MLQ\d.\s-]/.test(d)) throw new Error("El trazo trae un comando que relativo() no contempla");
+  let [x, y, previo, salida] = [0, 0, "", ""];
+  for (const [, letra, numeros] of d.matchAll(/([MLQ])([^MLQ]*)/g)) {
+    const puntos = numeros.match(/-?[\d.]+/g).map(centesimas);
+    salida += (letra === previo ? " " : letra.toLowerCase()) + puntos.map((v, i) => v - (i % 2 ? y : x)).join(" ");
+    [x, y] = puntos.slice(-2);
+    previo = letra;
+  }
+  return salida.replaceAll(" -", "-");
+}
+
 const firma = {
   texto,
-  d: camino.toPathData(2),
-  width: Math.round(width * 100) / 100,
-  height: Math.round(height * 100) / 100,
+  d: relativo(camino.toPathData(2)),
+  width: centesimas(width),
+  height: centesimas(height),
   baseDesdeAbajo: Math.round(baseDesdeAbajo * 1000) / 1000,
 };
 
 writeFileSync(join(RAIZ, "content", "firma.json"), JSON.stringify(firma, null, 2) + "\n");
-console.log(`"${firma.texto}": ${firma.width} × ${firma.height} (${(firma.width / FONT_SIZE).toFixed(3)} em de ancho, ${(firma.height / FONT_SIZE).toFixed(3)} em de alto)`);
+console.log(`"${firma.texto}": ${firma.width} × ${firma.height} centésimas (${(width / FONT_SIZE).toFixed(3)} em de ancho, ${(height / FONT_SIZE).toFixed(3)} em de alto)`);
 console.log("content/firma.json escrito");

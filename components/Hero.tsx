@@ -8,8 +8,9 @@ const d = (n: number) => ({ "--d": n }) as CSSProperties;
 
 /* La firma: el nombre COMPLETO es un solo trazo (content/firma.json, generado por scripts/firma.mjs con el nombre de
    site.nombre), en una única línea: las letras comparten línea de base, tamaño y espaciado natural de la tipografía,
-   sin ningún ajuste manual por palabra. FONT_SIZE debe ser el mismo valor que scripts/firma.mjs. */
-const FONT_SIZE = 260;
+   sin ningún ajuste manual por palabra. FONT_SIZE es el de scripts/firma.mjs en centésimas, como todas las medidas
+   del archivo. */
+const FONT_SIZE = 26000;
 const ANCHO_EM = firma.width / FONT_SIZE;
 const ALTO_EM = firma.height / FONT_SIZE;
 /* Ocupa el 96 % del ancho disponible de la placa (cqw = % del contenedor), con un tope de 5 rem en escritorio */
