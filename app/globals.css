@@ -937,6 +937,10 @@ html.intro.intro-x .seal-intro {
 .cv-dialog:not([open]) {
   display: none;
 }
+/* La ventana recibe el foco al abrirse con el dedo o el mouse (CurriculumVitae.tsx): no es un control, no se recuadra */
+.cv-dialog:focus-visible {
+  outline: none;
+}
 /* Variante sin alto fijo (vista previa de un certificado): la ventana se ajusta al contenido, hasta el mismo tope, y
    lo que no entra se desplaza adentro del paspartú */
 .cv-dialog--auto {

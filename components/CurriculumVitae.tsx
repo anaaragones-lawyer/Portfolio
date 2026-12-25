@@ -24,8 +24,10 @@ export default function CurriculumVitae({ className, children }: { className?: s
   const dialogRef = useRef<HTMLDialogElement>(null);
   /* Un id por instancia: el botón existe en el pie y en Contacto, y cada uno tiene su propia ventana */
   const tituloId = useId();
+  const conTeclado = useRef(false);
 
-  const abrir = () => {
+  const abrir = (e: React.MouseEvent) => {
+    conTeclado.current = e.detail === 0;
     setMontado(true);
     setAbierto(true);
   };
@@ -35,7 +37,12 @@ export default function CurriculumVitae({ className, children }: { className?: s
   useEffect(() => {
     const d = dialogRef.current;
     if (!d) return;
-    if (abierto && !d.open) d.showModal();
+    if (abierto && !d.open) {
+      d.showModal();
+      /* showModal() enfoca «Descargar PDF», y Safari lo pinta azul como si se navegara con teclado aunque se haya tocado
+         con el dedo. Solo con teclado queda ahí: con dedo o mouse el foco va a la ventana. */
+      if (!conTeclado.current) d.focus();
+    }
     if (!abierto && d.open) d.close();
     if (!abierto) return;
     document.body.style.overflow = "hidden";
@@ -47,6 +54,7 @@ export default function CurriculumVitae({ className, children }: { className?: s
   const dialogo = (
     <dialog
       ref={dialogRef}
+      tabIndex={-1}
       className="cv-dialog"
       aria-labelledby={tituloId}
       /* Esc y el cierre nativo llegan por acá: se avisa al estado para que no quede desfasado */
