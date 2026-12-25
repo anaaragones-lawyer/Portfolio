@@ -9,7 +9,7 @@ const PENDIENTES = "[data-reveal]:not(.is-in), .tinta:not(.is-in)";
    - [data-reveal]: "is-in" cuando ya asomó un poco por abajo;
    - [data-reveal="tarjeta"]: además "is-near" antes de asomar, para que al scrollear la tarjeta llegue visible. Lo que
      se estampa o se traza adentro (g-*) sigue esperando a "is-in", así se lo ve entrar;
-   - .tinta (Tinta.tsx): "is-in" apenas asoma el texto.
+   - .tinta (Tinta.tsx) y [data-reveal="texto"]: "is-in" apenas asoma el texto; ahí empieza a oscurecerse.
    También los que React cree más tarde. Al montar marca <html> con "reveal-ready": el script del <head> espera esa marca;
    si a los 3 s no llegó, muestra todo (ver app/layout.tsx). */
 export default function RevealObserver() {
@@ -35,7 +35,7 @@ export default function RevealObserver() {
     const tinta = alAsomar("is-in");
     const observar = (el: Element) => {
       if (el.getAttribute("data-reveal") === "tarjeta") tarjetas.observe(el);
-      (el.classList.contains("tinta") ? tinta : general).observe(el);
+      (el.classList.contains("tinta") || el.getAttribute("data-reveal") === "texto" ? tinta : general).observe(el);
     };
     document.querySelectorAll(PENDIENTES).forEach(observar);
     /* Si React vuelve a crear una tarjeta (por ejemplo al cambiar de idioma), la nueva también entra por scroll: sin

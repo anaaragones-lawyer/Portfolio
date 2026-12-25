@@ -20,7 +20,6 @@
   --c-burgundy: 110 31 49; /* #6E1F31 */
   --c-burgundy-deep: 88 24 39; /* #581827 */
 
-  --fondo: var(--c-ivory); /* color de lo que hay detrás del texto: lo cambian .bg-parchment y .plate (ver LA TINTA) */
   --rule: rgb(var(--c-navy) / 0.22);
   --rule-strong: rgb(var(--c-navy) / 0.45);
   --t: 220ms; /* transiciones de interacción: 150–250 ms */
@@ -158,7 +157,6 @@ section[id] {
      no en la placa misma: si un elemento tiene outline, Chrome lo vuelve a dibujar entero en cada cuadro mientras algo se
      mueva adentro. */
   .plate {
-    --fondo: var(--c-paper);
     position: relative;
     background: rgb(var(--c-paper));
     border: 1px solid var(--rule-strong);
@@ -760,54 +758,38 @@ html.intro.intro-x .seal-intro {
 }
 
 /* ───────────────────────────────────────────────────────────────────────────────────────────────────────────────
-   LA TINTA de las tarjetas (components/Tinta.tsx). El gesto de la firma de la portada: un borde suave, inclinado como
-   la letra (102°), recorre el texto y lo deja entintado. El texto está desde el primer cuadro, tenue como un borrador a
-   lápiz, así que al scrollear nunca queda un hueco.
-   Cómo: un velo del color del fondo (--fondo) deja ver el texto a medias y se corre hacia la derecha hasta salir. Se
-   mueve solo con transform: lo resuelve la placa de video y el texto no se vuelve a dibujar en cada cuadro. Al terminar
-   el velo deja de existir (visibility).
-   Texto y velo comparten la celda de una grilla y solo se recorta el velo: con position u overflow en el texto, Windows
-   lo dibuja con otro suavizado, más fino que el resto de la tarjeta.
-   Sin JS, con el respaldo de 3 s (reveal-all), impreso, con contraste alto o con "reducir movimiento" no hay velo.
+   EL TEXTO QUE SE OSCURECE (components/Tinta.tsx y data-reveal="texto", los párrafos de la presentación). Un fade como el
+   del resto de la página, pero sin partir de cero: el texto está desde el primer cuadro, claro como un borrador a lápiz,
+   y cuando asoma en pantalla se oscurece hasta su color. Así, al scrollear, nunca queda un hueco ni el texto aparece de
+   golpe.
+   Es solo opacity: la resuelve la placa de video y el texto no se vuelve a dibujar en cada cuadro. Al terminar queda en
+   opacity 1, sin capa propia, así que el suavizado del texto es el de siempre.
+   Sin JS, con el respaldo de 3 s (reveal-all), impreso, con contraste alto o con "reducir movimiento" el texto se ve
+   pleno desde el principio.
    ─────────────────────────────────────────────────────────────────────────────────────────────────────────────── */
-.bg-parchment {
-  --fondo: var(--c-parchment);
+.tinta,
+[data-reveal="texto"] {
+  --espera: calc(var(--d, 0) * 90ms + var(--orden, 0) * 140ms);
 }
 .tinta {
-  --espera: calc(var(--d, 0) * 90ms + var(--orden, 0) * 140ms);
   display: grid;
 }
-.tinta > * {
-  grid-area: 1 / 1;
-}
-.velo {
-  display: none;
-}
 @media screen and (prefers-reduced-motion: no-preference) {
-  .js:not(.reveal-all) .velo {
-    display: grid;
-    margin: 0 -4px; /* aire para el borde de las itálicas */
-    overflow: hidden;
-    pointer-events: none;
-    transition: visibility 0s calc(var(--espera) + 800ms);
+  .js:not(.reveal-all) .tinta,
+  .js:not(.reveal-all) [data-reveal="texto"] {
+    opacity: 0.4;
+    transform: none;
+    transition: opacity 900ms cubic-bezier(0.33, 0, 0.2, 1) var(--espera);
   }
-  .js:not(.reveal-all) .velo::before {
-    content: "";
-    width: 170%;
-    background: linear-gradient(102deg, rgb(var(--fondo) / 0) 6%, rgb(var(--fondo) / 0.6) 36%);
-    transform: translateX(-36%);
-    transition: transform 800ms cubic-bezier(0.45, 0.05, 0.35, 1) var(--espera);
-  }
-  .js:not(.reveal-all) .is-in > .velo {
-    visibility: hidden;
-  }
-  .js:not(.reveal-all) .is-in > .velo::before {
-    transform: translateX(62%);
+  .js:not(.reveal-all) .tinta.is-in,
+  .js:not(.reveal-all) [data-reveal="texto"].is-in {
+    opacity: 1;
   }
 }
 @media (forced-colors: active) {
-  .js:not(.reveal-all) .velo {
-    display: none;
+  .js:not(.reveal-all) .tinta,
+  .js:not(.reveal-all) [data-reveal="texto"] {
+    opacity: 1;
   }
 }
 

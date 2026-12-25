@@ -21,7 +21,8 @@ export function romano(n: number): string {
 }
 
 /** Atributos de entrada al hacer scroll (ver RevealObserver). `orden` escalona los elementos de un mismo bloque.
-    "tarjeta" es para las que llevan un texto que se entinta: se revelan antes de asomar, así no dejan un hueco. */
-export function reveal(orden = 0, tipo: "" | "tarjeta" = "") {
+    "tarjeta" es para las que llevan un texto que se oscurece (Tinta.tsx): se revelan antes de asomar, así no dejan un hueco.
+    "texto" es para un párrafo suelto: se ve claro desde el principio y se oscurece al asomar, sin partir de invisible. */
+export function reveal(orden = 0, tipo: "" | "tarjeta" | "texto" = "") {
   return { "data-reveal": tipo, style: { "--d": orden } as CSSProperties };
 }
