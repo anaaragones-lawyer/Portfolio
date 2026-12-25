@@ -75,7 +75,7 @@ export default function Header({ nombre, nav }: { nombre: string; nav: Item[] })
           onClick={() => setAbierto(false)}
         >
           <Seal variant="mini" statico className="h-9 w-9 shrink-0" />
-          <span className="display truncate text-lg leading-none min-[420px]:text-xl sm:text-2xl">{nombre}</span>
+          <span className="display truncate leading-none min-[420px]:text-xl sm:text-2xl">{nombre}</span>
         </a>
 
         <nav aria-label={ui.navPrincipal} className="hidden xl:block">

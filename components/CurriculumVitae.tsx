@@ -62,7 +62,7 @@ export default function CurriculumVitae({ className, children }: { className?: s
       /* Un clic en el fondo oscuro (el <dialog> sin padding, fuera de la placa) cierra */
       onClick={(e) => e.target === e.currentTarget && cerrar()}
     >
-      <div className="cv-plate plate relative flex h-full flex-col">
+      <div className="plate relative flex h-full flex-col">
         {["-left-[5px] -top-[5px]", "-right-[5px] -top-[5px]", "-bottom-[5px] -left-[5px]", "-bottom-[5px] -right-[5px]"].map((pos) => (
           <span key={pos} aria-hidden="true" className={`absolute ${pos} h-[9px] w-[9px] rotate-45 bg-burgundy`} />
         ))}
@@ -70,7 +70,7 @@ export default function CurriculumVitae({ className, children }: { className?: s
         <header className="flex flex-wrap items-center gap-x-6 gap-y-4 border-b-4 border-double border-navy/30 px-5 py-5 md:px-8">
           <div className="min-w-0 flex-1 basis-56">
             <p className="eyebrow">{nombre}</p>
-            <h2 id={tituloId} className="display mt-1 text-3xl md:text-4xl">
+            <h2 id={tituloId} className="display mt-1 text-3xl">
               {cv.titulo}
             </h2>
           </div>

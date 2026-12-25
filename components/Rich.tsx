@@ -12,11 +12,6 @@ export function esPendiente(texto: string): boolean {
   return new RegExp(PENDIENTE.source).test(texto);
 }
 
-/** El texto sin las marcas [[ ]] (para atributos como aria-label, donde no se puede dibujar un recuadro) */
-export function sinMarcas(texto: string): string {
-  return texto.replace(PENDIENTE, "$1");
-}
-
 export default function Rich({ texto }: { texto: string }) {
   const { ui } = useSite();
   const partes: ReactNode[] = [];

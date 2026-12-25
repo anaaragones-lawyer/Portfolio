@@ -24,7 +24,7 @@ export default function Error404({
         404
       </p>
       <Fleuron className="mt-4 h-4 w-40 text-burgundy" />
-      <h3 className="display mt-6 text-3xl md:text-4xl">{titulo}</h3>
+      <h3 className="display mt-6 text-3xl">{titulo}</h3>
       <p className="mt-3 max-w-[40ch] text-ink-soft">{texto}</p>
       {children && <div className="mt-8">{children}</div>}
     </div>

@@ -63,7 +63,6 @@ export type Habilidad = { nombre: string; descripcion: string; items: string[] }
 export const site = {
   nombre: "Ana Cecilia Aragonés",
   titulo: "Estudiante de Abogacía",
-  orientacion: "Derecho Civil",
   lang: "es-AR",
 
   /* Valores de <head>: título y descripción de la pestaña y de las vistas previas al compartir el enlace */
@@ -130,7 +129,6 @@ export const site = {
     estaciones: [
       {
         id: "practica",
-        etiqueta: "Práctica",
         eyebrow: "Estación I · 2023",
         titulo: "Primer contacto con la justicia",
         cuerpo:
@@ -139,7 +137,6 @@ export const site = {
       },
       {
         id: "facultad",
-        etiqueta: "Facultad",
         eyebrow: "Estación II · 2024",
         titulo: "La facultad",
         cuerpo: "Ingresé a la Universidad de Buenos Aires y hoy curso el Ciclo Profesional Orientado, con orientación en Derecho Privado.",
@@ -147,7 +144,6 @@ export const site = {
       },
       {
         id: "gestion",
-        etiqueta: "Gestión",
         eyebrow: "Estación III · 2024 — 2026",
         titulo: "La gestión",
         cuerpo:
@@ -156,7 +152,6 @@ export const site = {
       },
       {
         id: "civil",
-        etiqueta: "Derecho Civil",
         eyebrow: "Estación IV · Hoy",
         titulo: "Derecho Civil",
         cuerpo:

@@ -11,7 +11,6 @@ const es = site;
 export const siteEn: Site = {
   nombre: es.nombre,
   titulo: "Law Student",
-  orientacion: "Civil Law",
   lang: "en",
 
   meta: {
@@ -70,7 +69,6 @@ export const siteEn: Site = {
     estaciones: [
       {
         id: "practica",
-        etiqueta: "Internship",
         eyebrow: "Stop I · 2023",
         titulo: "First contact with the courts",
         cuerpo:
@@ -79,7 +77,6 @@ export const siteEn: Site = {
       },
       {
         id: "facultad",
-        etiqueta: "University",
         eyebrow: "Stop II · 2024",
         titulo: "Law school",
         cuerpo: "I entered the University of Buenos Aires and I am now in the Professional Orientation Cycle, focused on Private Law.",
@@ -87,7 +84,6 @@ export const siteEn: Site = {
       },
       {
         id: "gestion",
-        etiqueta: "Management",
         eyebrow: "Stop III · 2024 — 2026",
         titulo: "Management",
         cuerpo:
@@ -96,7 +92,6 @@ export const siteEn: Site = {
       },
       {
         id: "civil",
-        etiqueta: "Civil Law",
         eyebrow: "Stop IV · Today",
         titulo: "Civil Law",
         cuerpo:

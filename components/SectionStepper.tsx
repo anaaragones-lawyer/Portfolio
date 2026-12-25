@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 /* Navegación con las flechas (↓ → avanzan; ↑ ← retroceden) y con un clic de mouse en el fondo vacío; a propósito no
    se anuncia en la página (ni texto, ni ícono, ni pista: es para quien lo descubre). Adaptado de la receta de
    Matías (reutilizable/codigo/navegacion-oculta-secciones, portfoliobellido y su /fitness) en modo "sections": de
-   sección completa en sección completa (main section[id], el footer).
+   sección completa en sección completa (main section[id]).
 
    No interfiere con un control enfocado (link, botón, campo, el menú), un texto seleccionado ni teclas modificadoras.
    En el celular un toque no hace nada (ahí se toca el fondo sin querer). Con "reducir movimiento", el salto es
@@ -48,18 +48,8 @@ export default function SectionStepper() {
       const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
       const h = estado.heading;
       const from = h && now < h.until && Math.abs(window.scrollY - h.y) > 4 ? h.y : window.scrollY;
-      const headerBottom = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
-
-      const extras = Array.from(document.querySelectorAll<HTMLElement>("main [data-step]"))
-        .map((el) => el.getBoundingClientRect())
-        .filter((r) => {
-          const top = r.top + window.scrollY;
-          const bottom = r.bottom + window.scrollY;
-          return !(top >= from + Math.max(0, headerBottom) && bottom <= from + window.innerHeight);
-        })
-        .map((r) => Math.round(Math.min(maxScroll, Math.max(0, r.top + window.scrollY - STOP_OFFSET))));
-      const stops = Array.from(new Set([...stopsOf("main section[id], main footer", maxScroll), ...extras])).sort((a, b) => a - b);
-      const target = dir === 1 ? stops.find((y) => y > from + 4) : [...stops].reverse().find((y) => y < from - 4);
+      const stops = stopsOf("main section[id]", maxScroll);
+      const target = dir === 1 ? stops.find((y) => y > from + 4) : stops.reverse().find((y) => y < from - 4);
       if (target === undefined) return false;
 
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -87,7 +77,7 @@ export default function SectionStepper() {
       if (e.button !== 0 || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
       if (estado.lastPointer !== "mouse") return;
       const t = e.target instanceof Element ? e.target : null;
-      if (!t || !t.closest("main section, main footer") || t.closest(NOT_BACKGROUND) || hasOwnText(t)) return;
+      if (!t || !t.closest("main section") || t.closest(NOT_BACKGROUND) || hasOwnText(t)) return;
       if ((window.getSelection()?.toString() ?? "") !== "") return; // estaba seleccionando texto
       go(1);
     };
