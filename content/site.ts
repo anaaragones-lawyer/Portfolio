@@ -406,9 +406,6 @@ export const site = {
 
   /* ── Pie ─────────────────────────────────────────────────────────────────────────────────────────────────── */
   pie: {
-    aviso:
-      "Soy estudiante de Abogacía. Este sitio presenta mi perfil académico y profesional y no constituye asesoramiento jurídico ni oferta de servicios profesionales.",
-    privacidad: "Este sitio no utiliza cookies, formularios ni herramientas de seguimiento.",
     volver: "Volver al inicio",
   },
 

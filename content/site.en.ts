@@ -322,9 +322,6 @@ export const siteEn: Site = {
   },
 
   pie: {
-    aviso:
-      "I am a law student. This site presents my academic and professional profile and does not constitute legal advice or an offer of professional services.",
-    privacidad: "This site does not use cookies, forms or tracking tools.",
     volver: "Back to top",
   },
 

@@ -14,10 +14,8 @@ import gmailLogo from "@/public/logos/gmail.png";
 type Item = { id: string; label: string };
 
 /* Pie en tres columnas, cada una con un título en versalitas: quién soy, las secciones (con su numeral romano) y cómo
-   contactarme. Debajo del filete doble, una sola fila con el aviso legal, la privacidad y el regreso al inicio. En el
-   celular todo va apilado y alineado a la izquierda, igual que desde 768 px (en el contacto, con pantalla táctil, se
-   ve el dato real directo). El aviso dice lo que corresponde a una estudiante de Abogacía: no es asesoramiento
-   jurídico y qué datos recoge el sitio (ninguno). */
+   contactarme. Debajo del filete doble, el regreso al inicio y los derechos. En el celular todo va apilado y
+   alineado a la izquierda, igual que desde 768 px (en el contacto, con pantalla táctil, se ve el dato real directo). */
 export default function Footer({ nav }: { nav: Item[] }) {
   const { nombre, titulo, pie, contacto, cv, ui } = useSite();
   const emailListo = !esPendiente(contacto.email);
@@ -97,11 +95,7 @@ export default function Footer({ nav }: { nav: Item[] }) {
 
         <hr className="rule-double mt-12" />
 
-        <div className="mt-8 grid gap-6 text-left text-sm md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
-          <div className="space-y-2">
-            <p className="max-w-[68ch]">{pie.aviso}</p>
-            <p className="max-w-[68ch]">{pie.privacidad}</p>
-          </div>
+        <div className="mt-8 grid md:justify-end">
           <a
             href="#inicio"
             className="inline-flex min-h-12 items-center gap-2 text-xs uppercase tracking-[0.18em] text-ivory/85 transition-colors duration-[220ms] can-hover:hover:text-ivory"
