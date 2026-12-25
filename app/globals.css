@@ -154,18 +154,39 @@ section[id] {
     border-top-color: rgb(var(--c-ivory) / 0.38);
   }
 
-  /* Placa: recuadro con doble marco (el exterior de 1 px y otro interior, como un diploma) */
+  /* Placa: recuadro con doble marco (el exterior de 1 px y otro interior, como un diploma). El interior va en ::before y
+     no en la placa misma: si un elemento tiene outline, Chrome lo vuelve a dibujar entero en cada cuadro mientras algo se
+     mueva adentro. */
   .plate {
     --fondo: var(--c-paper);
     position: relative;
     background: rgb(var(--c-paper));
     border: 1px solid var(--rule-strong);
+  }
+  .plate::before {
+    content: "";
+    position: absolute;
+    inset: 0;
     outline: 1px solid var(--rule);
-    outline-offset: -7px;
+    outline-offset: -6.2px; /* a 7 px del borde de afuera; los decimales, para caer en el mismo píxel en toda pantalla */
+    pointer-events: none;
+  }
+  @media (min-resolution: 1.3dppx) and (max-resolution: 1.99dppx) {
+    .plate::before {
+      outline-offset: -6.4px;
+    }
+  }
+  /* Firefox no redondea esta medida al píxel: ahí va la exacta */
+  @supports (-moz-appearance: none) {
+    .plate::before {
+      outline-offset: -6px;
+    }
   }
   .on-dark .plate {
     background: rgb(var(--c-navy-deep) / 0.55);
     border-color: rgb(var(--c-ivory) / 0.4);
+  }
+  .on-dark .plate::before {
     outline-color: rgb(var(--c-ivory) / 0.2);
   }
 
