@@ -29,9 +29,11 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   const site = TABLAS[locale];
 
-  /* <html lang>, título y descripción de la pestaña acompañan al idioma */
+  /* <html lang>, título y descripción de la pestaña acompañan al idioma. lang se escribe solo si cambia: volver a poner el
+     mismo obliga al navegador a recalcular el estilo de toda la página al cargar. */
   useEffect(() => {
-    document.documentElement.lang = site.lang;
+    const raiz = document.documentElement;
+    if (raiz.lang !== site.lang) raiz.lang = site.lang;
     document.title = site.meta.titulo;
     document.querySelector('meta[name="description"]')?.setAttribute("content", site.meta.descripcion);
   }, [site]);
