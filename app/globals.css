@@ -169,6 +169,20 @@ section[id] {
     outline-color: rgb(var(--c-ivory) / 0.2);
   }
 
+  /* Texto justificado. En la columna angosta del celular, sin guiones quedan renglones con agujeros: ahí se cortan solo
+     las palabras largas (si el navegador sabe hacerlo en ese idioma). En pantallas más anchas no se corta ninguna. */
+  .justificado {
+    text-align: justify;
+  }
+  @media (max-width: 639px) {
+    .justificado {
+      hyphens: auto;
+      hyphenate-limit-chars: 8 3 4;
+      -webkit-hyphenate-limit-before: 3;
+      -webkit-hyphenate-limit-after: 4;
+    }
+  }
+
   /* Capitular de la primera línea de la presentación */
   .dropcap::first-letter {
     float: left;

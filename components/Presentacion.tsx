@@ -15,7 +15,7 @@ export default function Presentacion({ numeral, tono }: { numeral: string; tono:
   return (
     <Section id="presentacion" numeral={numeral} titulo={p.titulo} intro={p.intro} tono={tono}>
       <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-16">
-        <div className="max-w-[62ch] space-y-6">
+        <div className="justificado max-w-[62ch] space-y-6">
           {p.parrafos.map((t, i) => (
             <p key={i} {...reveal(i)} className={i === 0 ? "dropcap text-ink" : "text-ink"}>
               <Rich texto={t} />
