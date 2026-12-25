@@ -467,14 +467,18 @@ html.intro .seal-intro {
   display: grid;
   place-items: center;
   background: rgb(var(--c-navy-deep));
-  animation: intro-out 520ms ease 1250ms forwards;
+  animation: intro-out 520ms ease 1250ms forwards, ocultar 0s 1770ms forwards;
 }
 html.intro.intro-x .seal-intro {
-  animation: intro-out 220ms ease forwards;
+  animation: intro-out 220ms ease forwards, ocultar 0s 220ms forwards;
 }
 @keyframes intro-out {
   to {
     opacity: 0;
+  }
+}
+@keyframes ocultar {
+  to {
     visibility: hidden;
   }
 }
@@ -530,32 +534,36 @@ html.intro.intro-x .seal-intro {
    derecha: un borde suave, inclinado como la letra (102°), recorre el nombre y deja la tinta ya rellena detrás; no
    hay contornos que se dibujan ni un relleno que aparece de golpe. Cuando termina, la rúbrica traza el subrayado de
    un extremo al otro del nombre.
-   Cómo: una máscara de degradé (mask-image) cuyo corte se mueve con una variable registrada (@property --barrido,
-   un porcentaje que se anima): 0 % = nada visible; 109 % = todo visible (el 9 % es el ancho del borde suave).
-   Accesibilidad: el nombre real va en aria-label del <h1>; el SVG es decorativo (aria-hidden). Sin "reducir
-   movimiento", sin JavaScript o impreso, el nombre se ve entero y sólido desde el primer cuadro: el estado base de
-   abajo (sin máscara) es el final, y la máscara solo existe dentro de la regla @media. */
-@property --barrido {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 109%;
-}
+   Cómo: un velo del color de la placa tapa el nombre y se corre hacia la derecha hasta salir. Se mueve solo con
+   transform, así que la firma se dibuja una sola vez y no en cada cuadro, como pasaba con una máscara. Las medidas
+   (--velo-*) salen de la proporción del nombre, en Hero.tsx. Vale porque la placa es de un solo color: si algún día
+   lleva una textura, hay que volver a una máscara.
+   Accesibilidad: el nombre real va en aria-label del <h1>; el SVG es decorativo (aria-hidden). Con "reducir
+   movimiento", o impreso, el nombre se ve entero y sólido desde el primer cuadro: el velo solo existe dentro de la regla
+   @media. */
 .firma {
   color: rgb(var(--c-navy));
 }
-.firma-tinta path {
+.firma path {
   fill: currentColor;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .firma-tinta {
-    -webkit-mask-image: linear-gradient(102deg, #000 calc(var(--barrido) - 9%), transparent var(--barrido));
-    mask-image: linear-gradient(102deg, #000 calc(var(--barrido) - 9%), transparent var(--barrido));
+@media screen and (prefers-reduced-motion: no-preference) {
+  .firma {
+    position: relative;
+    overflow: hidden;
+  }
+  .firma::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 calc(-1 * var(--velo-margen));
+    background: linear-gradient(102deg, transparent var(--velo-inicio), var(--velo-color, rgb(var(--c-paper))) var(--velo-fin));
+    will-change: transform; /* sin esto, Chrome vuelve a dibujar el velo en cada cuadro para alinearlo al píxel */
     animation: firma-escribe 1900ms cubic-bezier(0.45, 0.05, 0.35, 1) 250ms both;
   }
-  html.intro .firma-tinta {
+  html.intro .firma::after {
     animation-delay: 1550ms;
   }
-  html.intro.intro-x .firma-tinta {
+  html.intro.intro-x .firma::after {
     animation-delay: 250ms;
   }
   /* La rúbrica empieza cuando la firma está llegando a su última letra */
@@ -571,12 +579,17 @@ html.intro.intro-x .seal-intro {
     animation-delay: 1800ms;
   }
 }
-@keyframes firma-escribe {
-  from {
-    --barrido: 0%;
+@media (forced-colors: active) {
+  .firma {
+    --velo-color: Canvas; /* con contraste alto, la placa toma el color de fondo del sistema */
   }
+}
+/* visibility no es solo prolijidad: sin ella, esta animación pasa a la placa de video y Chrome demora el arranque de todas
+   las que nacen con ella, incluida la bajada de la portada (el LCP), hasta sincronizarlas. */
+@keyframes firma-escribe {
   to {
-    --barrido: 109%;
+    transform: translateX(100%);
+    visibility: hidden;
   }
 }
 @keyframes trazar {

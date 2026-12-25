@@ -14,6 +14,18 @@ const ANCHO_EM = firma.width / FONT_SIZE;
 const ALTO_EM = firma.height / FONT_SIZE;
 /* Ocupa el 96 % del ancho disponible de la placa (cqw = % del contenedor), con un tope de 5 rem en escritorio */
 const TAMANO_NOMBRE = `min(5rem, ${(96 / ANCHO_EM).toFixed(2)}cqw)`;
+/* El velo que descubre la firma (.firma::after en globals.css). Su borde suave va inclinado 102°, como la letra, y mide el
+   9 % del largo del degradé: empieza donde la inclinación ya no lo corta abajo (inicio) y termina en el color pleno (fin).
+   El margen es lo que el velo asoma a la izquierda del nombre para que ese borde arranque afuera. */
+const SENO = Math.sin((102 * Math.PI) / 180);
+const COSENO = Math.abs(Math.cos((102 * Math.PI) / 180));
+const INICIO_EM = ALTO_EM * COSENO;
+const FIN_EM = INICIO_EM + 0.09 * (ANCHO_EM * SENO + ALTO_EM * COSENO);
+const VELO = {
+  "--velo-inicio": `${INICIO_EM.toFixed(4)}em`,
+  "--velo-fin": `${FIN_EM.toFixed(4)}em`,
+  "--velo-margen": `${(FIN_EM / SENO).toFixed(4)}em`,
+} as CSSProperties;
 /* La rúbrica se dibuja en una caja de la misma proporción que el nombre (100 unidades = 1 em), así que se escala sin
    deformarse; alto = 0,4 em. */
 const RUBRICA_VB = `0 0 ${Math.round(ANCHO_EM * 100)} 40`;
@@ -22,8 +34,8 @@ const RUBRICA_VB = `0 0 ${Math.round(ANCHO_EM * 100)} 40`;
    placa de doble marco, como la carátula de un expediente o un diploma. Dice las dos cosas que importan: la
    orientación (largo plazo) y la disponibilidad (corto plazo). El nombre (un solo trazo, ver arriba) lleva el contorno real de
    sus letras; el h1 lleva el nombre de verdad en aria-label, así que la accesibilidad no depende del dibujo ni de la
-   animación. Sin "reducir movimiento", sin JavaScript o impreso, la firma se ve entera y sólida desde el primer
-   cuadro (ver .firma-palabra en globals.css). */
+   animación. Con "reducir movimiento", o impreso, la firma se ve entera y sólida desde el primer cuadro (ver .firma en
+   globals.css). */
 export default function Hero() {
   const { portada, nombre } = useSite();
 
@@ -42,10 +54,10 @@ export default function Hero() {
            mide lo que mide el nombre (w-fit) y la rúbrica abarca ese mismo ancho. */}
         <div className="mx-auto mt-7 [container-type:inline-size]">
           <div className="mx-auto w-fit" style={{ fontSize: TAMANO_NOMBRE }}>
-            <h1 id="inicio-titulo" aria-label={nombre} className="firma">
+            <h1 id="inicio-titulo" aria-label={nombre} className="firma" style={VELO}>
               <svg
                 viewBox={`0 0 ${firma.width} ${firma.height}`}
-                className="firma-tinta block"
+                className="block"
                 style={{ width: `${ANCHO_EM}em`, height: `${ALTO_EM}em` }}
                 aria-hidden="true"
                 focusable="false"
